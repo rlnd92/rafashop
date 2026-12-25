@@ -1,7 +1,7 @@
-# Rafashop: base funcional (sin identidad)
+# Rafa Shop · Tu Moda
 
-Demo de tienda de ropa con HTML, CSS y JavaScript nativo, sin dependencias ni compilación.
-Todo es simulado y se guarda en el `localStorage` del navegador.
+Demo de una tienda venezolana de ropa casual y deportiva, con HTML, CSS y JavaScript nativo, sin
+dependencias ni compilación. Todo es simulado y se guarda en el `localStorage` del navegador.
 
 ```bash
 python3 -m http.server 8001
@@ -15,8 +15,23 @@ python3 -m http.server 8001
 | `inventario.html` | Stock y transferencias | 0000 |
 | `admin.html` | Encargado | 0000 |
 
-## Pendiente
+## Identidad
 
-- **Datos del negocio y reglas:** `js/data/data.js` (contacto, horario, pagos, delivery, tasa, puntos, promociones).
-- **Catálogo:** `js/data/catalogo.js` y `js/data/outfits.js`. Los datos de ejemplo de `seedDemo` (`js/core/api.js`) usan los mismos productos.
-- **Identidad:** tokens al inicio de `css/styles.css`, logo y favicon de `assets/img/` (aún sin usar) y textos de `index.html`.
+| Color | Hex | Uso |
+|---|---|---|
+| Azul marino | `#0A2E73` | Texto, subrayados, portada y pie |
+| Rojo | `#ED1C24` | Acción principal, ofertas, estado activo |
+| Blanco | `#FFFFFF` | Fondo y texto sobre azul |
+
+- Los tokens están al inicio de `css/styles.css`. Los demás tonos son mezclas de estos tres.
+- Las secciones y tarjetas no llevan caja ni esquinas redondeadas: cierran con `--rule` (línea) y `--rule-shadow` (sombra).
+- Logo en `assets/img/`: `rafashop-logo`, `rafashop-horizontal` (ambos con versión `-blanco` para fondo azul), `rafashop-aguila` y `favicon`. Son SVG trazados desde `logo.png`; los PNG originales traen el damero de transparencia pintado y no se usan en las páginas.
+- Tipografía: Barlow y Barlow Condensed (`assets/fonts/`, licencia OFL).
+- El horario y las promociones se calculan con la hora de Venezuela, aunque la página se abra desde otro país.
+
+## Datos ficticios por reemplazar antes de publicar
+
+- **`js/data/data.js`**: dirección, WhatsApp, redes, horario, datos de pago, vendedores, sedes, tasa y promociones.
+- **`js/data/catalogo.js` y `js/data/outfits.js`**: productos, líneas, precios y stock. Sin foto (`image`) se dibuja la prenda con `js/core/prendas.js`.
+- **`js/core/api.js`** (`seedDemo`): clientes, pedidos y reseñas. Al cambiar los datos de ejemplo, subir `DEMO_VERSION`: borra lo guardado en la demo y carga lo nuevo.
+- **`index.html`**: historia de "Nosotros" y descripción para buscadores. Quitar también `noindex` al publicar.

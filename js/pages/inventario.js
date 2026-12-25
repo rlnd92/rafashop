@@ -203,7 +203,7 @@ const renderTransferencias = () => {
           <option value="from" ${f.direction === "from" ? "selected" : ""}>📥 Recibir de…</option></select></label>
         <label class="field"><span>Tienda</span><select data-f="store" id="tr-store">${others.map(s => `<option value="${s.id}" ${s.id === f.store ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
         <label class="field" style="min-width:7rem"><span>Cantidad</span><input data-f="qty" type="number" min="1" step="1" value="${f.qty}" required></label>
-        <label class="field field--grow"><span>Nota</span><input data-f="note" maxlength="120" value="${esc(f.note)}" placeholder="Ej.: lo pidió un cliente en Centro"></label>
+        <label class="field field--grow"><span>Nota</span><input data-f="note" maxlength="120" value="${esc(f.note)}" placeholder="Ej.: lo pidió un cliente en Naguanagua"></label>
         <button class="btn btn--accent" type="submit">Transferir</button>
       </div>
     </form>

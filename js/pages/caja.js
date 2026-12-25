@@ -378,7 +378,7 @@ $("#view-cierre").addEventListener("click", (e) => {
 // PEDIDO DE PRUEBA (para presentar sin abrir el sitio)
 // ========================
 
-const NAMES = ["Cliente A", "Cliente B", "Cliente C", "Cliente D"]
+const NAMES = ["Yusmary Salas", "Ramón Betancourt", "Oriana Linares", "Jesús Villalobos"]
 $("#test-order").addEventListener("click", async () => {
   const products = getCatalog().filter(p => p.totalStock > 0)
   const pick = () => {
@@ -392,7 +392,7 @@ $("#test-order").addEventListener("click", async () => {
   try {
     await submitOrder({
       source: "web", type, items, name: NAMES[Math.floor(Math.random() * NAMES.length)],
-      phone: `0414-555${String(Math.floor(Math.random() * 9000) + 1000)}`, address: "Dirección de ejemplo",
+      phone: `0414-555${String(Math.floor(Math.random() * 9000) + 1000)}`, address: "Urb. El Trigal Norte, calle Los Cedros, casa 22, Valencia",
       paymentMethod: business.paymentMethods[Math.floor(Math.random() * 4)].id, paymentRef: String(Math.floor(Math.random() * 9000) + 1000)
     }, { delay: false })
     render()

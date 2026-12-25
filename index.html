@@ -3,11 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Rafashop · Tienda de ropa</title>
-        <meta name="description" content="Tienda de ropa online.">
-        <meta name="theme-color" content="#ffffff">
+        <title>Rafa Shop, Tu Moda: ropa casual y deportiva en Valencia, Venezuela</title>
+        <meta name="description" content="Franelas, chemises, monos, gomas y gorras para damas, caballeros y niños. Delivery en Valencia, Naguanagua y San Diego. Pago móvil, Zelle, Binance o efectivo.">
+        <meta name="theme-color" content="#FFFFFF">
         <!-- DEMO: no indexar hasta que sea la versión real -->
         <meta name="robots" content="noindex, nofollow">
+        <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
         <link rel="stylesheet" href="css/styles.css">
     </head>
     <body>
@@ -16,7 +19,7 @@
         <!-- DEMO BANNER -->
         <div class="demo-banner" role="note" id="demo-banner">
             <strong>Demo</strong>
-            <span>Los pedidos son simulados: no llegan a la tienda ni se cobra nada.</span>
+            <span>Productos, precios, reseñas y contacto son ficticios. Los pedidos no llegan a la tienda ni se cobra nada.</span>
             <a href="caja.html" target="_blank" rel="noopener">Caja ↗</a>
             <a href="vendedor.html" target="_blank" rel="noopener">Vendedor ↗</a>
             <a href="inventario.html" target="_blank" rel="noopener">Inventario ↗</a>
@@ -24,14 +27,15 @@
         </div>
 
         <div class="paused-banner" id="paused-banner" role="status" hidden>
-            ⏸ En este momento no estamos tomando pedidos online. Escríbenos por WhatsApp y te atendemos.
+            En este momento no estamos tomando pedidos online. Escríbenos por WhatsApp y te atendemos.
         </div>
 
         <!-- HEADER -->
         <header class="site-header">
             <div class="container">
-                <a class="brand" href="#inicio" aria-label="Rafashop, inicio">
-                    <span>Rafashop</span>
+                <a class="brand" href="#inicio" aria-label="Rafa Shop, inicio">
+                    <img class="logo-light" src="assets/img/rafashop-horizontal.svg" alt="" width="133" height="56">
+                    <img class="logo-dark" src="assets/img/rafashop-horizontal-blanco.svg" alt="" width="133" height="56">
                 </a>
                 <nav class="site-nav" aria-label="Principal">
                     <a href="#ofertas">Ofertas</a>
@@ -47,7 +51,8 @@
                     <b id="nav-status-state">…</b><span id="nav-status-detail"></span>
                 </a>
                 <button type="button" class="cart-btn" id="cart-open" aria-haspopup="dialog" aria-controls="cart">
-                    🛒 <span class="sr-only">Carrito,</span> <span class="count" id="cart-count">0</span><span class="sr-only">productos</span>
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h9.500l2-8H7"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg>
+                    <span class="sr-only">Carrito,</span> <span class="count" id="cart-count">0</span><span class="sr-only">productos</span>
                 </button>
             </div>
         </header>
@@ -59,23 +64,22 @@
 
         <main id="inicio">
             <!-- HERO -->
-            <section class="hero" aria-labelledby="hero-title">
+            <section class="hero on-navy" aria-labelledby="hero-title">
                 <div class="container">
-                    <div>
-                        <p class="kicker" id="hero-region">Ciudad</p>
-                        <h1 id="hero-title">Rafashop</h1>
-                    </div>
-                    <div style="display:grid;gap:1.1rem">
-                        <p class="hero__slogan"><b id="hero-slogan">Eslogan de la tienda.</b> <span id="hero-tagline">Descripción breve.</span></p>
-                        <p class="store-status" id="store-status" role="status">Cargando horario…</p>
+                    <img class="hero__logo" src="assets/img/rafashop-logo-blanco.svg" alt="Logo de Rafa Shop: cabeza de águila con estrellas y franjas rojas" width="460" height="440">
+                    <div class="hero__text">
+                        <p class="kicker" id="hero-region">Valencia, estado Carabobo</p>
+                        <h1 id="hero-title">Tu moda, en la calle y en la <em>cancha</em></h1>
+                        <p class="hero__slogan"><b id="hero-slogan">Ropa casual y deportiva.</b> <span id="hero-tagline"></span></p>
                         <div class="hero__actions">
-                            <a class="btn btn--accent btn--big" href="#catalogo">Ver catálogo</a>
-                            <a class="btn btn--big btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+                            <a class="btn btn--hot btn--big" href="#catalogo">Ver catálogo</a>
+                            <a class="btn btn--big btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg> WhatsApp</a>
                         </div>
+                        <p class="store-status" id="store-status" role="status">Cargando horario…</p>
                         <div class="hero__stats">
-                            <div><b id="stat-products">+30</b>productos</div>
-                            <div><b id="stat-brands">10</b>marcas</div>
-                            <div><b>🛵 $<span id="stat-delivery">3</span></b>delivery</div>
+                            <div><b id="stat-products">23</b>modelos</div>
+                            <div><b id="stat-brands">4</b>líneas propias</div>
+                            <div><b>$<span id="stat-delivery">3</span></b>delivery</div>
                         </div>
                     </div>
                 </div>
@@ -95,7 +99,7 @@
             <section class="section" id="ofertas" aria-labelledby="offers-title" hidden>
                 <div class="container">
                     <div class="section__head">
-                        <h2 id="offers-title">Ofertas <small>Precios rebajados por tiempo limitado. Revisa en qué tallas aplica cada una.</small></h2>
+                        <h2 id="offers-title">Ofertas <small>Rebajas por tiempo limitado. Fíjate en qué tallas aplica cada una.</small></h2>
                     </div>
                     <div class="product-grid offer-grid" id="offer-grid"></div>
                 </div>
@@ -105,7 +109,7 @@
             <section class="section" id="catalogo" aria-labelledby="catalog-title">
                 <div class="container">
                     <div class="section__head">
-                        <h2 id="catalog-title">Catálogo <small>Elige talla y color: te mostramos lo que hay en tienda ahora mismo.</small></h2>
+                        <h2 id="catalog-title">Catálogo <small>Elige talla y color: ves lo que queda en la tienda ahora mismo.</small></h2>
                     </div>
 
                     <div class="cat-filters">
@@ -155,7 +159,7 @@
             <section class="section" id="outfits" aria-labelledby="outfits-title" hidden>
                 <div class="container">
                     <div class="section__head">
-                        <h2 id="outfits-title">Outfits <small>Combinaciones armadas con piezas del catálogo. Toca una pieza para elegir talla y color.</small></h2>
+                        <h2 id="outfits-title">Outfits <small>Combinaciones listas para un plan de verdad. Toca una pieza para elegir talla y color.</small></h2>
                     </div>
                     <div class="outfit-grid" id="outfit-grid"></div>
                 </div>
@@ -164,10 +168,10 @@
             <!-- PROGRAMA DE PUNTOS -->
             <section class="section" id="puntos" aria-labelledby="points-title">
                 <div class="container">
-                    <div class="points-card">
+                    <div class="points-card on-navy">
                         <div style="display:grid;gap:.75rem">
-                            <p class="kicker">Puntos</p>
-                            <h2 id="points-title" style="font-size:clamp(1.8rem,6vw,2.6rem)">10 compras = <span class="points-accent" id="points-prize-short">20% off</span></h2>
+                            <img class="points-logo" src="assets/img/rafashop-aguila.svg" alt="" width="110" height="91">
+                            <h2 id="points-title">10 compras = <span class="points-accent" id="points-prize-short">20% off</span></h2>
                             <p id="points-rules">Cada compra de $50 o más suma 1 punto cuando confirmamos tu pago. Con 10 puntos tienes 20% de descuento en tu próxima compra.</p>
                             <form class="points-form" id="points-form">
                                 <label class="sr-only" for="points-phone">Tu teléfono</label>
@@ -185,7 +189,7 @@
             <section class="section" id="resenas" aria-labelledby="reviews-title">
                 <div class="container">
                     <div class="section__head">
-                        <h2 id="reviews-title">Lo que dicen <small id="reviews-avg"></small></h2>
+                        <h2 id="reviews-title">Lo que dice la gente <small id="reviews-avg"></small></h2>
                     </div>
                     <div class="reviews" id="reviews"></div>
                 </div>
@@ -195,18 +199,18 @@
             <section class="section about" id="nosotros" aria-labelledby="about-title">
                 <div class="container">
                     <div class="section__head">
-                        <h2 id="about-title">Nosotros <small>Texto provisional.</small></h2>
+                        <h2 id="about-title">Nosotros <small>De un puesto de franelas a tienda propia en la Bolívar Norte.</small></h2>
                     </div>
                     <div class="about__body">
-                        <p class="about__lead">Texto de presentación de la tienda (pendiente).</p>
+                        <p class="about__lead">Rafa empezó en 2016 con una mesa, dos percheros y cuarenta franelas en el centro de Valencia. Los vecinos le decían “el águila” porque adivinaba la talla con solo verte llegar. El apodo se quedó en el logo: estrellas en la cabeza, franjas en el cuello y la vista puesta en lo que viene. Hoy somos un equipo de seis personas y vestimos a familias completas, para la calle y para la cancha.</p>
                         <ul class="about__pillars">
-                            <li><b>Punto 1</b><span>Descripción pendiente.</span></li>
-                            <li><b>Punto 2</b><span>Descripción pendiente.</span></li>
-                            <li><b>Punto 3</b><span>Descripción pendiente.</span></li>
+                            <li><b>Tu talla, sin adivinar</b><span>Pregúntale a Yorgelis o a Luis Miguel por WhatsApp. Miden la prenda y te mandan las medidas en centímetros.</span></li>
+                            <li><b>Pagas como te resulte</b><span>Pago móvil a la tasa del día, Zelle, Binance o efectivo, en dólares o en bolívares.</span></li>
+                            <li><b>Si no te queda, lo cambias</b><span>Tienes 7 días con tu ticket y la etiqueta puesta, en la tienda de Valencia.</span></li>
                         </ul>
                         <div class="hero__actions">
                             <a class="btn btn--accent" href="#tienda">Visítanos</a>
-                            <a class="btn btn--ghost" id="about-wa" href="#" target="_blank" rel="noopener">💬 Escríbenos</a>
+                            <a class="btn btn--ghost" id="about-wa" href="#" target="_blank" rel="noopener">Escríbenos</a>
                         </div>
                     </div>
                 </div>
@@ -214,12 +218,12 @@
         </main>
 
         <!-- FOOTER -->
-        <footer class="site-footer" id="tienda">
+        <footer class="site-footer on-navy" id="tienda">
             <div class="container">
                 <div style="display:grid;gap:.75rem">
-                    <a class="brand" href="#inicio"><span>Rafashop</span></a>
+                    <a class="brand" href="#inicio"><img src="assets/img/rafashop-horizontal-blanco.svg" alt="Rafa Shop, inicio" width="200" height="84"></a>
                     <p class="muted" id="footer-address"></p>
-                    <p><a id="footer-map" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a></p>
+                    <p><a id="footer-map" href="#" target="_blank" rel="noopener">Cómo llegar</a></p>
                 </div>
                 <div>
                     <h2>Horario</h2>
@@ -228,20 +232,20 @@
                 <div>
                     <h2>Síguenos</h2>
                     <ul>
-                        <li><a id="footer-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></li>
-                        <li><a id="footer-ig" href="#" target="_blank" rel="noopener">📸 Instagram</a></li>
-                        <li><a id="footer-tt" href="#" target="_blank" rel="noopener">🎵 TikTok</a></li>
+                        <li><a id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+                        <li><a id="footer-ig" href="#" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a id="footer-tt" href="#" target="_blank" rel="noopener">TikTok</a></li>
                     </ul>
-                    <p class="muted" style="margin-top:1rem;font-size:.85rem">Pagos: Pago móvil · Zelle · Binance · Efectivo<br>Cambios en 7 días con tu ticket.</p>
+                    <p class="muted" style="margin-top:1rem;font-size:.85rem">Pago móvil, Zelle, Binance y efectivo.<br>Cambios en 7 días con tu ticket.</p>
                 </div>
                 <div class="store-map">
                     <h2>Ubicación</h2>
-                    <div class="store-map__frame"><iframe id="store-map" title="Mapa: ubicación de la tienda Rafashop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+                    <div class="store-map__frame"><iframe id="store-map" title="Mapa: ubicación de la tienda Rafa Shop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
                 </div>
             </div>
         </footer>
 
-        <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬 <span>WhatsApp</span></a>
+        <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg> <span>WhatsApp</span></a>
 
         <!-- FICHA DE PRODUCTO -->
         <dialog class="modal" id="product-dialog" aria-labelledby="pdp-title">

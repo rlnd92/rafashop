@@ -701,7 +701,7 @@ setInterval(() => { if (current === "resumen") render(); else renderHeader() }, 
 // Arranque (al final: las vistas ya están definidas)
 if (sessionStorage.getItem(SESSION_KEY)) start()
 else mountPinLogin($("#login"), {
-  title: "Panel del encargado", subtitle: "Rafashop", hint: "Demo: el código del encargado es <b>0000</b>",
+  title: "Panel del encargado", subtitle: "Rafa Shop", hint: "Demo: el código del encargado es <b>0000</b>",
   check: (code) => code === ADMIN_PIN ? { ok: true } : null,
   onSuccess: () => { sessionStorage.setItem(SESSION_KEY, "1"); start() }
 })

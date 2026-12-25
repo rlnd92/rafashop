@@ -8,7 +8,7 @@ import {
   getSettings, getCatalog, findProduct, getCategories, getBrands, isStoreOpen, getActivePromos,
   computeTotals, submitOrder, getOrder, getPoints, pointsKey, ORDER_FLOW, statusLabel,
   getReviews, addReview, subscribe, seedDemo, stockOf,
-  getSections, getGenders, getOffers, getOutfits, priceFor, isOfferSize
+  getSections, getGenders, storeTime, getOffers, getOutfits, priceFor, isOfferSize
 } from "../core/api.js"
 import { addToCart, changeQuantity, removeFromCart, countUnits, unitsOfVariant, MAX_QUANTITY } from "../core/cart.js"
 import { formatPrice, formatBs, formatOrderNumber, formatTime, escapeHTML as esc } from "../core/format.js"
@@ -52,10 +52,10 @@ const renderStatic = () => {
   ;["#hero-wa", "#footer-wa", "#wa-float", "#about-wa"].forEach(s => { $(s).href = business.whatsappLink })
   $("#store-map").src = mapEmbedURL()
   $("#footer-ig").href = business.instagramLink
-  $("#footer-ig").textContent = `📸 Instagram ${business.instagram}`
+  $("#footer-ig").textContent = `Instagram ${business.instagram}`
   $("#footer-tt").href = business.tiktokLink
-  $("#footer-tt").textContent = `🎵 TikTok ${business.tiktok}`
-  $("#footer-wa").textContent = `💬 WhatsApp ${business.whatsapp}`
+  $("#footer-tt").textContent = `TikTok ${business.tiktok}`
+  $("#footer-wa").textContent = `WhatsApp ${business.whatsapp}`
   $("#footer-address").textContent = business.address
   $("#footer-map").href = business.mapLink
   $("#points-rules").textContent = `Cada compra de $${pointsCard.minOrder} o más suma 1 punto cuando confirmamos tu pago. Con ${pointsCard.goal} puntos tienes ${pointsCard.prizeText}.`
@@ -87,7 +87,7 @@ const renderStatus = () => {
   $("#stat-products").textContent = catalog.length
   $("#stat-brands").textContent = getBrands().length
 
-  const today = new Date().getDay()
+  const today = storeTime().day
   $("#hours").innerHTML = `<caption class="sr-only">Horario de la tienda</caption>` +
     [1, 2, 3, 4, 5, 6, 0].map(d => {
       const h = settings.schedule[d]
@@ -115,13 +115,13 @@ const renderCategories = () => {
     .map(g => chip("data-gender", g.id, esc(g.name), filters.gender === g.id)).join("")
 
   const secs = getSections().filter(s => inGender.some(p => p.section === s.id))
-  $("#cat-row").innerHTML = [{ id: "", name: "Todo", icon: "🛍️" }, ...secs]
-    .map(s => chip("data-section", s.id, `${s.icon} ${esc(s.name)}`, filters.section === s.id)).join("")
+  $("#cat-row").innerHTML = [{ id: "", name: "Todo" }, ...secs]
+    .map(s => chip("data-section", s.id, esc(s.name), filters.section === s.id)).join("")
 
   const subs = filters.section ? getCategories().filter(c => c.section === filters.section && inGender.some(p => p.category === c.id)) : []
   $("#sub-row").hidden = subs.length < 2
   $("#sub-row").innerHTML = [{ id: "", name: `Todo ${sectionOf(filters.section)?.name.toLowerCase() ?? ""}` }, ...subs]
-    .map(c => chip("data-cat", c.id, `${c.icon ?? ""} ${esc(c.name)}`.trim(), filters.category === c.id)).join("")
+    .map(c => chip("data-cat", c.id, esc(c.name), filters.category === c.id)).join("")
 }
 
 const sortSizes = (list) => {
@@ -192,7 +192,7 @@ const renderGrid = () => {
   $("#clear-filters").hidden = !active
   $("#result-count").textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`
   $("#product-grid").innerHTML = list.length ? list.map(productCard).join("")
-    : `<div class="empty-state" style="grid-column:1/-1"><b>🔎</b>No encontramos productos con esos filtros.<br>
+    : `<div class="empty-state" style="grid-column:1/-1">No encontramos productos con esos filtros.<br>
          <button type="button" class="btn btn--sm" data-clear style="margin-top:1rem">Quitar filtros</button></div>`
 }
 
@@ -232,7 +232,7 @@ const outfitCard = (o, i) => `<article class="outfit" style="--i:${i}">
     <ol class="outfit__pieces">${o.pieces.map(({ slot, product: p }) => `
       <li><button type="button" class="outfit__piece" data-open="${esc(p.value)}"${p.totalStock ? "" : " disabled"}>
         <span class="outfit__slot">${esc(slot.name)}</span>
-        <span class="outfit__icon" aria-hidden="true">${iconOf(p)}</span>
+        <span class="outfit__icon">${productArt(p, iconOf(p), { small: true })}</span>
         <span class="outfit__name">${esc(p.name)}<small>${esc(p.brand)}${p.totalStock ? "" : " · agotado"}</small></span>
         <b>${money(p.price)}</b>
       </button></li>`).join("")}
@@ -332,7 +332,7 @@ const renderProduct = () => {
   $("#pdp-title").textContent = p.name
   $("#pdp-body").innerHTML = `
     <div class="pdp">
-      <div>${productArt(p, iconOf(p))}</div>
+      <div>${productArt(p, iconOf(p), { color: pdp.color })}</div>
       <div style="display:grid;gap:1rem;align-content:start">
         <div>
           <p class="pdp__brand">${esc(p.brand)} · ${esc(categoryOf(p.category)?.name ?? "")} · ${esc(genderName(p.gender))}</p>
@@ -464,7 +464,7 @@ const renderCart = () => {
   if (!t.lines.length) {
     step = 1; renderSteps()
     $("#cart-title").textContent = "Tu carrito"
-    body.innerHTML = `<div class="empty-state"><b>🛒</b>Tu carrito está vacío.<br>Agrega algo con estilo 😎</div>`
+    body.innerHTML = `<div class="empty-state">Tu carrito está vacío.<br>Empieza por la Franela Águila, la favorita de la casa.</div>`
     foot.innerHTML = `<button type="button" class="btn btn--accent btn--block" data-go-catalog>Ver catálogo</button>`
     return
   }
@@ -475,7 +475,7 @@ const renderCart = () => {
       const p = findProduct(l.value)
       const wantedVariant = t.lines.filter(x => x.value === l.value && x.size === l.size && x.color === l.color).reduce((a, x) => a + x.quantity, 0)
       return `<div class="cart-line">
-          ${productArt(p, iconOf(p), { small: true })}
+          ${productArt(p, iconOf(p), { small: true, color: l.color })}
           <div>
             <p class="cart-line__name">${esc(l.name)}</p>
             <p class="cart-line__meta"><span>Talla ${esc(l.size)}</span><span>${swatch(l.color)}</span>${l.note ? `<span>“${esc(l.note)}”</span>` : ""}</p>
@@ -511,24 +511,24 @@ const renderCart = () => {
       <fieldset class="field"><legend>¿Cómo lo quieres?</legend>
         <div class="option-cards">${Object.entries(fulfillmentTypes).map(([id, f]) => `
           <label class="option-card"><input type="radio" name="type" value="${id}" ${form.type === id ? "checked" : ""}>
-            <span><b>${f.icon} ${esc(f.name)}${id === "delivery" ? ` · ${money(settings.deliveryFee)}` : ""}</b><small>${esc(f.hint)}</small></span></label>`).join("")}
+            <span><b>${esc(f.name)}${id === "delivery" ? ` · ${money(settings.deliveryFee)}` : ""}</b><small>${esc(f.hint)}</small></span></label>`).join("")}
         </div>
       </fieldset>
       ${form.type === "delivery" ? `
         <label class="field"><span>Dirección de entrega</span><textarea name="address" required rows="2" autocomplete="street-address" placeholder="Urbanización, calle, casa / edificio">${esc(form.address)}</textarea></label>
         <label class="field"><span>Punto de referencia (opcional)</span><input name="reference" value="${esc(form.reference)}" placeholder="Frente a la panadería…"></label>` : ""}
-      ${form.type === "tienda" ? `<p class="pay-details">🏬 Te apartamos todo en el probador por 24 h. Pagas en la tienda después de probártelo (o paga ahora para que quede listo).</p>` : ""}
+      ${form.type === "tienda" ? `<p class="pay-details">Te apartamos todo en el probador por 24 h. Pagas en la tienda después de probártelo (o paga ahora para que quede listo).</p>` : ""}
       <fieldset class="field"><legend>Forma de pago</legend>
         <div class="option-cards option-cards--grid">${business.paymentMethods.map(m => `
-          <label class="option-card"><input type="radio" name="paymentMethod" value="${m.id}" ${form.paymentMethod === m.id ? "checked" : ""}><span><b>${m.icon} ${esc(m.name)}</b></span></label>`).join("")}
+          <label class="option-card"><input type="radio" name="paymentMethod" value="${m.id}" ${form.paymentMethod === m.id ? "checked" : ""}><span><b>${esc(m.name)}</b></span></label>`).join("")}
         </div>
       </fieldset>
-      <div class="pay-details"><b>${method.icon} ${esc(method.name)}</b><br>${esc(settings.paymentDetails[method.id] ?? "")}
+      <div class="pay-details"><b>${esc(method.name)}</b><br>${esc(settings.paymentDetails[method.id] ?? "")}
         ${method.id === "pago-movil" && settings.exchangeRate ? `<br>Monto: <b>${bs(t.total)}</b>` : ""}</div>
       ${method.needsRef ? `<label class="field"><span>Últimos dígitos de la referencia (opcional)</span>
         <input name="paymentRef" inputmode="numeric" maxlength="12" value="${esc(form.paymentRef)}" placeholder="Puedes enviarla después por WhatsApp"></label>` : ""}
       ${pts ? `<div class="points-box">
-          <b>⭐ Tienes ${pts.count} de ${pts.goal} Puntos</b>
+          <b>Tienes ${pts.count} de ${pts.goal} Puntos</b>
           ${pts.count >= pts.goal
             ? `<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" name="usePoints" ${form.usePoints ? "checked" : ""}> Usar mi ${esc(pointsCard.prizeText)}</label>`
             : `<span class="muted" style="font-size:.85rem">${t.total >= pointsCard.minOrder ? "Esta compra te suma 1 punto ✓" : `Compras de $${pointsCard.minOrder} o más suman 1 punto.`}</span>`}
@@ -608,12 +608,12 @@ $("#cart").addEventListener("submit", async (e) => {
 const renderConfirmation = (body, foot) => {
   const o = lastOrder
   $("#cart-title").textContent = "¡Pedido enviado!"
-  const waText = encodeURIComponent(`Hola Rafashop 👋 Acabo de hacer el pedido ${formatOrderNumber(o.number)} por ${money(o.total)} (${methodName(o.paymentMethod)}).`)
+  const waText = encodeURIComponent(`Hola, Rafa Shop. Acabo de hacer el pedido ${formatOrderNumber(o.number)} por ${money(o.total)} (${methodName(o.paymentMethod)}).`)
   body.innerHTML = `
     <div style="text-align:center;display:grid;gap:.6rem;padding:1rem 0">
-      <div style="font-size:3.5rem">🚀</div>
+      <img src="assets/img/rafashop-aguila.svg" alt="" width="130" height="107" style="margin-inline:auto">
       <h3 style="font-size:2rem">${formatOrderNumber(o.number)}</h3>
-      <p>Gracias, <b>${esc(o.customer.name)}</b>. Recibimos tu pedido ${typeInfo(o.type).icon} <b>${esc(typeInfo(o.type).name)}</b>.</p>
+      <p>Gracias, <b>${esc(o.customer.name)}</b>. Recibimos tu pedido: <b>${esc(typeInfo(o.type).name)}</b>.</p>
       <p class="muted">Te avisaremos por WhatsApp. Puedes seguirlo aquí mismo en tiempo real.</p>
     </div>
     ${totalsHTML(o)}
@@ -621,7 +621,7 @@ const renderConfirmation = (body, foot) => {
       <span class="muted">La tienda confirma el pago y empieza a preparar tu pedido.</span></div>`
   foot.innerHTML = `
     <button type="button" class="btn btn--accent btn--big btn--block" data-track>Seguir mi pedido</button>
-    <a class="btn btn--block" href="${business.whatsappLink}?text=${waText}" target="_blank" rel="noopener">💬 Enviar comprobante por WhatsApp</a>`
+    <a class="btn btn--block" href="${business.whatsappLink}?text=${waText}" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>`
 }
 
 // ========================
@@ -649,12 +649,12 @@ const renderTracking = () => {
     const canReview = o.status === "entregado" && !reviewed.includes(o.id)
     return `<article class="tracker">
         <div class="tracker__head">
-          <h3>${formatOrderNumber(o.number)} · ${typeInfo(o.type).icon} ${esc(typeInfo(o.type).name)}</h3>
-          <span class="badge ${o.paymentStatus === "confirmado" ? "badge--paid" : "badge--pending"}">${o.paymentStatus === "confirmado" ? "✓ Pago confirmado" : "🕓 Pago por confirmar"}</span>
+          <h3>${formatOrderNumber(o.number)} · ${esc(typeInfo(o.type).name)}</h3>
+          <span class="badge ${o.paymentStatus === "confirmado" ? "badge--paid" : "badge--pending"}">${o.paymentStatus === "confirmado" ? "✓ Pago confirmado" : "Pago por confirmar"}</span>
         </div>
         ${steps}
         <p class="muted" style="font-size:.88rem">${o.items.map(l => `${l.quantity}× ${esc(l.name)} (${esc(l.size)}, ${esc(l.color)})`).join(" · ")} — <b style="color:var(--text)">${money(o.total)}</b></p>
-        ${o.pointEarned ? `<p class="badge badge--paid">⭐ +1 punto</p>` : ""}
+        ${o.pointEarned ? `<p class="badge badge--paid">+1 punto</p>` : ""}
         ${canReview ? reviewForm(o) : ""}
       </article>`
   }).join("")
@@ -684,7 +684,7 @@ $("#track-list").addEventListener("submit", (e) => {
   const order = getOrder(f.dataset.review)
   addReview({ orderNumber: order?.number, stars: f.stars.value, text: f.text.value, name: order?.customer.name.split(" ")[0] })
   saveData(REVIEWED_KEY, [...(getData(REVIEWED_KEY) ?? []), f.dataset.review])
-  toast("¡Gracias por tu reseña! 🙌", "ok")
+  toast("¡Gracias por tu reseña!", "ok")
   renderTracking(); renderReviews()
 })
 
@@ -705,7 +705,7 @@ $("#points-form").addEventListener("submit", (e) => {
   if (!pts) { out.textContent = "Escribe un teléfono válido, por ejemplo 0414-1234567."; renderPointsGrid(0); return }
   renderPointsGrid(Math.min(pts.count, pointsCard.goal))
   out.innerHTML = pts.count >= pts.goal
-    ? `🎉 <b>¡Tienes ${pts.count} puntos!</b> Ganaste ${esc(pointsCard.prizeText)}. Márcalo al hacer el pedido.`
+    ? `<b>¡Tienes ${pts.count} puntos!</b> Ganaste ${esc(pointsCard.prizeText)}. Márcalo al hacer el pedido.`
     : pts.count ? `Tienes <b>${pts.count} de ${pts.goal}</b> puntos. Te faltan ${pts.goal - pts.count} para tu descuento.`
     : `Aún no tienes puntos con ese número. ¡Tu primera compra de $${pointsCard.minOrder}+ suma el primero!`
 })
@@ -717,7 +717,7 @@ $("#points-form").addEventListener("submit", (e) => {
 const renderReviews = () => {
   const list = getReviews().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 8)
   const avg = list.length ? list.reduce((a, r) => a + r.stars, 0) / list.length : 0
-  $("#reviews-avg").textContent = list.length ? `★ ${avg.toFixed(1)} de 5 · ${getReviews().length} reseñas` : ""
+  $("#reviews-avg").textContent = list.length ? `★ ${avg.toFixed(1)} de 5 · ${getReviews().length} reseñas (de demostración)` : ""
   $("#reviews").innerHTML = list.map(r => `
     <article class="review">
       <span class="stars" aria-label="${r.stars} de 5 estrellas">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>

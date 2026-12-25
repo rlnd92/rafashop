@@ -7,15 +7,15 @@
 
 export const outfits = [
   {
-    id: "outfit-1", name: "Outfit 1", gender: "unisex", description: "Combinación de ejemplo.",
-    pieces: { cabeza: "gorra-ajustable", torso: "franela-basica", piernas: "jean-recto", calzado: "zapato-casual", medias: "medias-pack" }
+    id: "domingo-de-estadio", name: "Domingo de estadio", gender: "unisex", description: "Para gritar jonrón desde la primera entrada.",
+    pieces: { cabeza: "gorra-nueve-entradas", torso: "franela-aguila", piernas: "jean-recto-valencia", calzado: "gomas-vuelo-58", medias: "medias-pack-tricolor" }
   },
   {
-    id: "outfit-2", name: "Outfit 2", gender: "damas", description: "Combinación de ejemplo.",
-    pieces: { torso: "top-basico", piernas: "leggings-basicos", calzado: "zapato-alto" }
+    id: "seis-de-la-manana", name: "Seis de la mañana", gender: "damas", description: "Entrenar antes de que pegue el sol.",
+    pieces: { torso: "top-deportivo-orquidea", piernas: "leggings-tiro-alto-canaima", calzado: "gomas-running-guaire", medias: "medias-pack-tricolor" }
   },
   {
-    id: "outfit-3", name: "Outfit 3", gender: "ninos", description: "Combinación de ejemplo.",
-    pieces: { torso: "franela-ninos", piernas: "pantalon-ninos", calzado: "zapato-ninos" }
+    id: "hora-del-recreo", name: "Hora del recreo", gender: "ninos", description: "Cómodo para correr y fácil de lavar.",
+    pieces: { torso: "franela-aguilita", piernas: "mono-recreo", calzado: "gomas-recreo" }
   }
 ]

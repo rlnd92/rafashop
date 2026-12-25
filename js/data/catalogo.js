@@ -59,36 +59,37 @@ const P = ({ sizes = APPAREL, colors, stockMax, ...rest }) => {
 }
 
 const U = [ONE_SIZE]
-const DESC = "Descripción de ejemplo."
 
-// Productos genéricos de relleno: cubren cada categoría, público, etiqueta y tipo de
-// oferta para probar la tienda. Se sustituyen por el catálogo real.
+// Catálogo FICTICIO: prendas, marcas de la casa, precios y stock inventados para la demo.
+//   Rafa Casual  línea de calle · Rafa Sport  entrenamiento · Vuelo 58  calzado y gorras · Rafa Kids  niños
 // outfits.js y seedDemo (api.js) usan estos "value": si se cambian, actualizar ambos.
 export const catalogo = [
   // Torso
-  P({ value: "franela-basica", name: "Franela básica", brand: "Marca A", category: "franelas", price: 20, colors: ["Negro", "Blanco", "Gris"], tags: ["destacado", "recomendado"], description: DESC }),
-  P({ value: "franela-estampada", name: "Franela estampada", brand: "Marca B", category: "franelas", gender: "caballeros", price: 25, compareAt: 32, offerNote: "Oferta en tallas S y XXL", offerSizes: ["S", "XXL"], colors: ["Negro", "Rojo"], tags: ["oferta"], description: DESC }),
-  P({ value: "camisa-cuadros", name: "Camisa de cuadros", brand: "Marca A", category: "camisas", price: 34, sizes: ["S", "M", "L", "XL"], colors: ["Rojo", "Verde"], tags: ["nuevo"], description: DESC }),
-  P({ value: "sudadera-capucha", name: "Sudadera con capucha", brand: "Marca C", category: "sudaderas", price: 55, colors: ["Negro", "Gris"], tags: ["recomendado"], description: DESC }),
-  P({ value: "top-basico", name: "Top básico", brand: "Marca B", category: "tops", gender: "damas", price: 22, sizes: ["XS", "S", "M", "L"], colors: ["Negro", "Blanco"], description: DESC }),
+  P({ value: "franela-aguila", name: "Franela Águila", brand: "Rafa Casual", category: "franelas", price: 18, colors: ["Blanco", "Azul", "Rojo"], tags: ["destacado", "recomendado"], description: "La que nos representa: algodón peinado, corte recto y las franjas del águila en el pecho." }),
+  P({ value: "franela-dry-cabriales", name: "Franela dry fit Cabriales", brand: "Rafa Sport", category: "franelas", gender: "caballeros", price: 16, compareAt: 22, offerNote: "Oferta en tallas S y XXL", offerSizes: ["S", "XXL"], colors: ["Rojo", "Azul", "Negro"], tags: ["oferta"], description: "Tela ligera que seca rápido. Pensada para trotar por el parque con el calor de Valencia." }),
+  P({ value: "chemise-bolivar-norte", name: "Chemise Bolívar Norte", brand: "Rafa Casual", category: "chemises", gender: "caballeros", price: 26, colors: ["Azul", "Blanco", "Rojo"], tags: ["nuevo", "destacado"], description: "Piqué con cuello a contraste. Sirve para la oficina y para lo que salga después." }),
+  P({ value: "camisa-manga-larga-naguanagua", name: "Camisa manga larga Naguanagua", brand: "Rafa Casual", category: "camisas", price: 32, sizes: ["S", "M", "L", "XL"], colors: ["Blanco", "Azul"], tags: ["nuevo"], description: "Algodón fresco con bolsillo al pecho. Se lleva abierta sobre una franela o abotonada." }),
+  P({ value: "sueter-capucha-avila", name: "Suéter con capucha Ávila", brand: "Rafa Casual", category: "sudaderas", price: 42, colors: ["Azul", "Gris", "Rojo"], tags: ["recomendado"], description: "Felpa suave por dentro y bolsillo canguro, para la montaña o el aire acondicionado del cine." }),
+  P({ value: "top-deportivo-orquidea", name: "Top deportivo Orquídea", brand: "Rafa Sport", category: "tops", gender: "damas", price: 20, sizes: ["XS", "S", "M", "L"], colors: ["Rojo", "Azul", "Blanco"], tags: ["destacado"], description: "Soporte medio y espalda cruzada. Aguanta la clase completa sin moverse." }),
   // Piernas
-  P({ value: "jean-recto", name: "Jean recto", brand: "Marca A", category: "pantalones", price: 38, sizes: ["S", "M", "L", "XL"], colors: ["Azul", "Negro"], tags: ["destacado"], description: DESC }),
-  P({ value: "pantalon-cargo", name: "Pantalón cargo", brand: "Marca C", category: "pantalones", gender: "caballeros", price: 42, colors: ["Verde", "Beige"], tags: ["nuevo"], description: DESC }),
-  P({ value: "short-casual", name: "Short casual", brand: "Marca B", category: "shorts", price: 24, compareAt: 30, offerNote: "Oferta en todas las tallas", colors: ["Negro", "Azul"], tags: ["oferta"], description: DESC }),
-  P({ value: "leggings-basicos", name: "Leggings básicos", brand: "Marca A", category: "leggings", gender: "damas", price: 28, sizes: ["XS", "S", "M", "L"], colors: ["Negro", "Gris"], tags: ["destacado"], description: DESC }),
+  P({ value: "jean-recto-valencia", name: "Jean recto Valencia", brand: "Rafa Casual", category: "pantalones", price: 35, sizes: ["S", "M", "L", "XL"], colors: ["Azul", "Negro"], tags: ["destacado"], description: "Denim con un toque de elástico, tiro medio y corte recto. El que combina con todo." }),
+  P({ value: "pantalon-cargo-llanero", name: "Pantalón cargo Llanero", brand: "Rafa Casual", category: "pantalones", gender: "caballeros", price: 38, colors: ["Beige", "Negro"], description: "Bolsillos amplios a los lados y tela resistente. Para el que carga de todo." }),
+  P({ value: "mono-jogger-cachamay", name: "Mono jogger Cachamay", brand: "Rafa Sport", category: "monos", price: 30, colors: ["Azul", "Gris", "Negro"], tags: ["nuevo", "recomendado"], description: "Puño en el tobillo, cordón en la cintura y franja lateral. Del gimnasio a la panadería." }),
+  P({ value: "short-playero-morrocoy", name: "Short Morrocoy", brand: "Rafa Casual", category: "shorts", price: 19, compareAt: 25, offerNote: "Oferta en todas las tallas", colors: ["Rojo", "Azul"], tags: ["oferta"], description: "Seca rápido y tiene bolsillo con cierre. Va de la playa a la cancha." }),
+  P({ value: "leggings-tiro-alto-canaima", name: "Leggings tiro alto Canaima", brand: "Rafa Sport", category: "leggings", gender: "damas", price: 26, sizes: ["XS", "S", "M", "L"], colors: ["Azul", "Negro", "Rojo"], tags: ["destacado"], description: "Tela gruesa que no transparenta, pretina ancha y bolsillo para el teléfono." }),
   // Calzado
-  P({ value: "zapato-casual", name: "Zapato casual", brand: "Marca B", category: "zapatos", price: 85, sizes: SHOES, colors: ["Blanco", "Negro"], tags: ["destacado"], description: DESC }),
-  P({ value: "zapato-alto", name: "Zapato alto", brand: "Marca C", category: "zapatos", price: 95, compareAt: 115, offerNote: "Oferta en tallas 40 a 42", offerSizes: ["40", "41", "42"], sizes: SHOES, colors: ["Gris", "Azul"], tags: ["oferta"], description: DESC }),
-  P({ value: "medias-pack", name: "Medias pack x3", brand: "Marca A", category: "medias", price: 12, sizes: ["S", "M", "L"], colors: ["Blanco", "Negro"], description: DESC }),
+  P({ value: "gomas-vuelo-58", name: "Gomas Vuelo 58", brand: "Vuelo 58", category: "zapatos", price: 68, sizes: SHOES, colors: ["Blanco", "Azul", "Rojo"], tags: ["destacado", "nuevo"], description: "Suela acolchada y las franjas del águila al costado. El 58 es por el código de casa: +58." }),
+  P({ value: "gomas-running-guaire", name: "Gomas running Guaire", brand: "Vuelo 58", category: "zapatos", price: 59, compareAt: 75, offerNote: "Oferta en tallas 40 a 42", offerSizes: ["40", "41", "42"], sizes: SHOES, colors: ["Rojo", "Negro"], tags: ["oferta"], description: "Malla transpirable y suela liviana para tus primeros cinco kilómetros, o los próximos diez." }),
+  P({ value: "medias-pack-tricolor", name: "Medias deportivas, pack x3", brand: "Rafa Sport", category: "medias", price: 9, sizes: ["S", "M", "L"], colors: ["Blanco", "Azul"], description: "Tres pares de media caña con talón reforzado." }),
   // Cabeza, accesorios y otros
-  P({ value: "gorra-ajustable", name: "Gorra ajustable", brand: "Marca A", category: "gorras", price: 18, sizes: U, colors: ["Negro", "Beige"], tags: ["recomendado"], description: DESC }),
-  P({ value: "reloj-basico", name: "Reloj básico", brand: "Marca C", category: "relojes", price: 45, sizes: U, colors: ["Negro", "Gris"], description: DESC }),
-  P({ value: "bolso-cruzado", name: "Bolso cruzado", brand: "Marca B", category: "bolsos", price: 30, sizes: U, colors: ["Negro"], tags: ["nuevo"], description: DESC }),
-  P({ value: "cinturon-basico", name: "Cinturón básico", brand: "Marca A", category: "cinturones", price: 15, sizes: U, colors: ["Negro"], description: DESC }),
-  P({ value: "cadena-basica", name: "Cadena básica", brand: "Marca A", category: "joyeria", price: 20, sizes: U, colors: ["Gris", "Amarillo"], description: DESC }),
-  P({ value: "conjunto-dos-piezas", name: "Conjunto dos piezas", brand: "Marca C", category: "conjuntos", price: 70, sizes: ["S", "M", "L", "XL"], colors: ["Negro", "Azul"], tags: ["nuevo"], description: DESC }),
+  P({ value: "gorra-nueve-entradas", name: "Gorra Nueve Entradas", brand: "Vuelo 58", category: "gorras", price: 17, sizes: U, colors: ["Azul", "Rojo", "Blanco"], tags: ["recomendado", "destacado"], description: "Visera curva y broche ajustable. Para el estadio, la caimanera o el sol del mediodía." }),
+  P({ value: "reloj-digital-cancha", name: "Reloj digital Cancha", brand: "Rafa Sport", category: "relojes", price: 28, sizes: U, colors: ["Negro", "Azul"], description: "Cronómetro, luz y correa de silicona. Resiste salpicaduras." }),
+  P({ value: "bolso-cruzado-metro", name: "Bolso cruzado Metro", brand: "Rafa Casual", category: "bolsos", price: 24, sizes: U, colors: ["Azul", "Negro"], tags: ["nuevo"], description: "Va adelante, con cierre oculto: teléfono, cartera y llaves a la vista." }),
+  P({ value: "correa-reversible", name: "Correa reversible", brand: "Rafa Casual", category: "cinturones", price: 14, sizes: U, colors: ["Negro", "Azul"], description: "Dos caras y hebilla giratoria: una sola correa para el jean y para vestir." }),
+  P({ value: "cadena-estrella", name: "Cadena Estrella", brand: "Rafa Casual", category: "joyeria", price: 15, sizes: U, colors: ["Gris", "Amarillo"], description: "Acero con dije de estrella, igual a las del águila de la casa." }),
+  P({ value: "conjunto-deportivo-carabobo", name: "Conjunto deportivo Carabobo", brand: "Rafa Sport", category: "conjuntos", price: 58, sizes: ["S", "M", "L", "XL"], colors: ["Azul", "Rojo"], tags: ["nuevo"], description: "Chaqueta y mono a juego. También puedes usarlos por separado." }),
   // Niños
-  P({ value: "franela-ninos", name: "Franela niños", brand: "Marca A", category: "franelas", gender: "ninos", price: 14, sizes: KIDS, colors: ["Blanco", "Azul"], tags: ["nuevo"], description: DESC }),
-  P({ value: "pantalon-ninos", name: "Pantalón niños", brand: "Marca A", category: "pantalones", gender: "ninos", price: 20, sizes: KIDS, colors: ["Gris", "Negro"], description: DESC }),
-  P({ value: "zapato-ninos", name: "Zapato niños", brand: "Marca B", category: "zapatos", gender: "ninos", price: 45, sizes: KID_SHOES, colors: ["Blanco", "Azul"], description: DESC })
+  P({ value: "franela-aguilita", name: "Franela Aguilita", brand: "Rafa Kids", category: "franelas", gender: "ninos", price: 12, sizes: KIDS, colors: ["Blanco", "Rojo", "Azul"], tags: ["nuevo"], description: "La Franela Águila en versión pequeña, con costuras suaves." }),
+  P({ value: "mono-recreo", name: "Mono Recreo", brand: "Rafa Kids", category: "monos", gender: "ninos", price: 17, sizes: KIDS, colors: ["Azul", "Gris"], description: "Rodillas reforzadas para que dure más de un lapso." }),
+  P({ value: "gomas-recreo", name: "Gomas Recreo", brand: "Rafa Kids", category: "zapatos", gender: "ninos", price: 36, sizes: KID_SHOES, colors: ["Blanco", "Rojo"], tags: ["destacado"], description: "Suela antirresbalante y puntera firme para el patio del colegio." })
 ]

@@ -6,6 +6,7 @@
 import { colorHex, business, fulfillmentTypes } from "../data/data.js"
 import { escapeHTML as esc, formatPrice, formatOrderNumber, formatTime, formatBs } from "./format.js"
 import { statusLabel, priceFor } from "./api.js"
+import { garmentSVG, hasGarment } from "./prendas.js"
 
 export const $ = (selector, root = document) => root.querySelector(selector)
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
@@ -73,16 +74,15 @@ export const setupTabs = (tablist, { storageKey = null, onChange = () => {} } = 
 // PRODUCTOS
 // ========================
 
-// Tarjeta de color con el ícono de la categoría cuando no hay foto
-export const productArt = (product, icon = "🛍️", { small = false } = {}) => {
+// Foto del producto o, si no hay, la prenda ilustrada en su primer color
+export const productArt = (product, icon = "🛍️", { small = false, color = null } = {}) => {
   if (product.image) {
     return `<div class="art${small ? " art--sm" : ""}"><img src="${esc(product.image)}" alt="" loading="lazy"></div>`
   }
-  const c1 = colorHex[product.colors?.[0]] ?? "#333"
-  const c2 = colorHex[product.colors?.[1]] ?? "#1a1a1e"
-  return `<div class="art${small ? " art--sm" : ""}" style="--c1:${c1};--c2:${c2}" aria-hidden="true">
-      <span class="art__icon">${icon}</span>
-    </div>`
+  const drawing = hasGarment(product.category)
+    ? garmentSVG(product.category, colorHex[color ?? product.colors?.[0]] ?? colorHex.Azul)
+    : `<span class="art__icon">${icon}</span>`
+  return `<div class="art${small ? " art--sm" : ""}" aria-hidden="true">${drawing}</div>`
 }
 
 export const swatch = (color, { label = true } = {}) =>
@@ -158,12 +158,17 @@ export const printHTML = (html) => {
 // check(code) → usuario o null. Teclado numérico en pantalla + teclado físico
 // ========================
 
+// Logo para fondo claro y para fondo azul: el CSS muestra el que toca según el tema
+export const logoHTML = (kind) =>
+  `<img class="logo-light" src="assets/img/rafashop-${kind}.svg" alt="Rafa Shop, Tu Moda"><img class="logo-dark" src="assets/img/rafashop-${kind}-blanco.svg" alt="Rafa Shop, Tu Moda">`
+
 export const mountPinLogin = (container, { title, subtitle = "", hint = "", length = 4, check, onSuccess }) => {
   let code = ""
   container.innerHTML = `
     <div class="login">
       <form class="login__box" autocomplete="off">
-        <div><h1 style="font-size:1.6rem">${esc(title)}</h1>${subtitle ? `<p class="muted">${esc(subtitle)}</p>` : ""}</div>
+        <div>${logoHTML("logo")}</div>
+        <div><h1 style="font-size:1.9rem">${esc(title)}</h1>${subtitle ? `<p class="muted">${esc(subtitle)}</p>` : ""}</div>
         <label class="sr-only" for="pin-input">Código</label>
         <input id="pin-input" class="sr-only" inputmode="numeric" maxlength="${length}" autocomplete="one-time-code">
         <div class="pin-display" aria-hidden="true">${"<span></span>".repeat(length)}</div>

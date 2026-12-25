@@ -34,6 +34,10 @@ const KEYS = {
   closures: "rs-closures"
 }
 const FIRST_ORDER_NUMBER = 1040
+// Subir este número cuando cambien los datos de ejemplo: los navegadores que ya abrieron la
+// demo descartan los datos viejos y cargan los nuevos
+const VERSION_KEY = "rs-demo-version"
+const DEMO_VERSION = 2
 
 const round2 = (n) => Math.round(n * 100) / 100
 const clean = (text, max) => String(text ?? "").trim().slice(0, max)
@@ -63,10 +67,20 @@ export const updateSettings = (changes) => {
 
 // ¿Está abierta la tienda? Según el horario configurado en /admin
 const toMinutes = (hhmm) => { const [h, m] = String(hhmm).split(":").map(Number); return h * 60 + (m || 0) }
+// Día y hora en Venezuela, sin importar desde qué país se abra la página
+export const storeTime = (date = new Date()) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: business.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(date).map(p => [p.type, p.value]))
+  return {
+    day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday),
+    minutes: Number(parts.hour) * 60 + Number(parts.minute)
+  }
+}
+
 export const isStoreOpen = (settings = getSettings(), date = new Date()) => {
-  const day = date.getDay()
+  const { day, minutes } = storeTime(date)
   const hours = settings.schedule?.[day]
-  const minutes = date.getHours() * 60 + date.getMinutes()
   if (!hours || hours.closed) return { open: false, hours: null, label: "Hoy cerrado" }
   const open = minutes >= toMinutes(hours.open) && minutes < toMinutes(hours.close)
   return {
@@ -79,7 +93,7 @@ export const isStoreOpen = (settings = getSettings(), date = new Date()) => {
 
 // Promos que salen hoy (days vacío = todos los días)
 export const getActivePromos = (settings = getSettings(), date = new Date()) =>
-  (settings.promos ?? []).filter(p => p.active && (!p.days?.length || p.days.includes(date.getDay())))
+  (settings.promos ?? []).filter(p => p.active && (!p.days?.length || p.days.includes(storeTime(date).day)))
 
 // ========================
 // CATEGORÍAS
@@ -743,8 +757,12 @@ export const resetDemo = () => Object.values(KEYS).forEach(removeData)
 
 // Llena la demo con datos creíbles para presentar (solo si está vacía, salvo force)
 export const seedDemo = ({ force = false } = {}) => {
-  if (!force && (getData(KEYS.orders) !== null)) return false
-  if (force) resetDemo()
+  const outdated = getData(VERSION_KEY) !== DEMO_VERSION
+  if (!force && !outdated && getData(KEYS.orders) !== null) return false
+  resetDemo()
+  // Con otro catálogo, el carrito y los pedidos guardados apuntan a productos que ya no existen
+  if (outdated) ["rs-cart", "rs-my-orders", "rs-reviewed"].forEach(removeData)
+  saveData(VERSION_KEY, DEMO_VERSION)
   readProducts() // copia el catálogo inicial
   const settings = getSettings()
 
@@ -761,7 +779,7 @@ export const seedDemo = ({ force = false } = {}) => {
       times: { entregado: minutesAgo(Math.max(0, minutes - 40)) },
       paymentStatus: "confirmado", paidAt: createdAt, paymentMethod: data.paymentMethod ?? "pago-movil", paymentRef: data.ref ?? "",
       customer: { name: data.name, phone: data.phone ?? "" },
-      address: data.type === "delivery" ? data.address ?? "Dirección de ejemplo" : "",
+      address: data.type === "delivery" ? data.address ?? "Urb. Prebo, calle 128, edificio Los Mangos, apto. 4-B, Valencia" : "",
       reference: "", notes: data.notes ?? "", seller: data.seller ?? null,
       items: lines.map(({ available, ...l }) => l), subtotal, deliveryFee, pointsDiscount: 0, total,
       pointsUsed: false, pointsKey: pointsKey(data.phone ?? ""), pointsApplied: true, ...extra
@@ -771,39 +789,39 @@ export const seedDemo = ({ force = false } = {}) => {
 
   const history = [
     // Días anteriores
-    mk({ type: "delivery", name: "Cliente 1", phone: "0414-5550101", items: [L("zapato-casual", "39", "Blanco"), L("medias-pack", "M", "Blanco")] }, 60 * 50),
-    mk({ type: "pickup", name: "Cliente 2", phone: "0424-5550202", items: [L("jean-recto", "M", "Azul"), L("franela-basica", "L", "Negro", 2)], paymentMethod: "zelle", ref: "8812" }, 60 * 30),
-    mk({ type: "tienda", source: "vendedor", seller: seller1, name: "Cliente en tienda", items: [L("gorra-ajustable", "Única", "Negro")], paymentMethod: "efectivo" }, 60 * 27),
+    mk({ type: "delivery", name: "María Fernanda Rojas", phone: "0414-5550101", items: [L("gomas-vuelo-58", "39", "Blanco"), L("medias-pack-tricolor", "M", "Blanco")] }, 60 * 50),
+    mk({ type: "pickup", name: "José Gregorio Parra", phone: "0424-5550202", items: [L("jean-recto-valencia", "M", "Azul"), L("franela-aguila", "L", "Blanco", 2)], paymentMethod: "zelle", ref: "8812" }, 60 * 30),
+    mk({ type: "tienda", source: "vendedor", seller: seller1, name: "Cliente en tienda", items: [L("gorra-nueve-entradas", "Única", "Azul")], paymentMethod: "efectivo" }, 60 * 27),
     // Hoy
-    mk({ type: "tienda", source: "caja", name: "Cliente 3", phone: "0416-5550404", items: [L("zapato-alto", "42", "Gris")], paymentMethod: "efectivo" }, 300),
-    mk({ type: "delivery", name: "Cliente 4", phone: "0414-1234567", items: [L("sudadera-capucha", "M", "Gris")], paymentMethod: "binance", ref: "7740" }, 190),
-    mk({ type: "tienda", source: "vendedor", seller: seller2, name: "Cliente en tienda", items: [L("short-casual", "M", "Negro")], paymentMethod: "pago-movil", ref: "4410" }, 140),
-    mk({ type: "delivery", name: "Cliente 5", phone: "0426-5550505", items: [L("reloj-basico", "Única", "Negro")], paymentMethod: "efectivo" }, 110,
+    mk({ type: "tienda", source: "caja", name: "Andreína Colmenares", phone: "0416-5550404", items: [L("gomas-running-guaire", "42", "Rojo")], paymentMethod: "efectivo" }, 300),
+    mk({ type: "delivery", name: "Carlos Eduardo Pinto", phone: "0414-1234567", items: [L("sueter-capucha-avila", "M", "Gris")], paymentMethod: "binance", ref: "7740" }, 190),
+    mk({ type: "tienda", source: "vendedor", seller: seller2, name: "Cliente en tienda", items: [L("short-playero-morrocoy", "M", "Azul")], paymentMethod: "pago-movil", ref: "4410" }, 140),
+    mk({ type: "delivery", name: "Wilmer Sánchez", phone: "0426-5550505", items: [L("reloj-digital-cancha", "Única", "Negro")], paymentMethod: "efectivo" }, 110,
       { status: "cancelado", paymentStatus: "pendiente", cancelReason: "El cliente no respondió" })
   ]
 
   // En curso ahora mismo (para /caja y el seguimiento)
   const live = [
-    mk({ type: "delivery", name: "Cliente 1", phone: "0414-5550101", items: [L("conjunto-dos-piezas", "M", "Negro")], paymentMethod: "pago-movil", ref: "3321" }, 35,
+    mk({ type: "delivery", name: "María Fernanda Rojas", phone: "0414-5550101", items: [L("conjunto-deportivo-carabobo", "M", "Azul")], paymentMethod: "pago-movil", ref: "3321" }, 35,
       { status: "listo", times: { preparando: minutesAgo(28), listo: minutesAgo(8) }, paymentStatus: "confirmado", pointsApplied: true }),
-    mk({ type: "pickup", name: "Cliente 2", phone: "0424-5550202", items: [L("camisa-cuadros", "M", "Rojo")], paymentMethod: "zelle", ref: "9055" }, 18,
+    mk({ type: "pickup", name: "José Gregorio Parra", phone: "0424-5550202", items: [L("chemise-bolivar-norte", "M", "Rojo")], paymentMethod: "zelle", ref: "9055" }, 18,
       { status: "preparando", times: { preparando: minutesAgo(10) }, paymentStatus: "pendiente", paidAt: undefined, pointsApplied: false }),
-    mk({ type: "tienda", source: "vendedor", seller: seller1, name: "Cliente 6", items: [L("pantalon-cargo", "L", "Verde")], paymentMethod: null }, 3,
+    mk({ type: "tienda", source: "vendedor", seller: seller1, name: "Génesis Urdaneta", items: [L("pantalon-cargo-llanero", "L", "Beige")], paymentMethod: null }, 3,
       { status: "nuevo", times: {}, paymentStatus: "pendiente", paidAt: undefined, paymentMethod: null, pointsApplied: false })
   ]
   writeOrders([...history, ...live])
 
   saveData(KEYS.points, {
-    "04141234567": { count: 10, name: "Cliente 4", updatedAt: minutesAgo(190) },
-    "04145550101": { count: 7, name: "Cliente 1", updatedAt: minutesAgo(35) },
-    "04245550202": { count: 4, name: "Cliente 2", updatedAt: minutesAgo(60 * 30) },
-    "04165550404": { count: 5, name: "Cliente 3", updatedAt: minutesAgo(300) }
+    "04141234567": { count: 10, name: "Carlos Eduardo Pinto", updatedAt: minutesAgo(190) },
+    "04145550101": { count: 7, name: "María Fernanda Rojas", updatedAt: minutesAgo(35) },
+    "04245550202": { count: 4, name: "José Gregorio Parra", updatedAt: minutesAgo(60 * 30) },
+    "04165550404": { count: 5, name: "Andreína Colmenares", updatedAt: minutesAgo(300) }
   })
 
   saveData(KEYS.reviews, [
-    { id: newId("rev"), createdAt: minutesAgo(60 * 70), orderNumber: 1012, stars: 5, text: "Reseña de ejemplo.", name: "Cliente 1" },
-    { id: newId("rev"), createdAt: minutesAgo(60 * 40), orderNumber: 1023, stars: 4, text: "Otra reseña de ejemplo.", name: "Cliente 2" },
-    { id: newId("rev"), createdAt: minutesAgo(90), orderNumber: 1036, stars: 5, text: "Reseña de ejemplo.", name: "Cliente 3" }
+    { id: newId("rev"), createdAt: minutesAgo(60 * 70), orderNumber: 1012, stars: 5, text: "Pedí las gomas un martes y me llegaron el mismo día a Prebo. La talla quedó exacta.", name: "María" },
+    { id: newId("rev"), createdAt: minutesAgo(60 * 40), orderNumber: 1023, stars: 4, text: "La franela no encogió al lavarla. Le quito una estrella porque no había jean en mi talla.", name: "José" },
+    { id: newId("rev"), createdAt: minutesAgo(90), orderNumber: 1036, stars: 5, text: "Pagué con pago móvil y me confirmaron rapidito. Ya voy por cinco puntos.", name: "Andreína" }
   ])
 
   const p = (id) => readProducts().find(x => x.value === id)
@@ -812,9 +830,9 @@ export const seedDemo = ({ force = false } = {}) => {
     return { id: newId("mov"), at: minutesAgo(minutes), productId: id, name: prod.name, sku: prod.sku, size, color, type, delta, note, store, by: "Encargado" }
   }
   saveData(KEYS.movements, [
-    mv("zapato-casual", "40", "Blanco", "entrada", 6, "Reposición", 60 * 48),
-    mv("jean-recto", "L", "Azul", "transferencia", -3, "Hacia Sucursal", 60 * 22, "sucursal"),
-    mv("leggings-basicos", "M", "Gris", "salida", -1, "Defecto de fábrica", 60 * 8)
+    mv("gomas-vuelo-58", "40", "Blanco", "entrada", 6, "Reposición", 60 * 48),
+    mv("jean-recto-valencia", "L", "Azul", "transferencia", -3, "Hacia Naguanagua", 60 * 22, "sucursal"),
+    mv("leggings-tiro-alto-canaima", "M", "Azul", "salida", -1, "Defecto de fábrica", 60 * 8)
   ])
   return true
 }
