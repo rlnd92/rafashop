@@ -94,9 +94,10 @@ body.panel { background: var(--bg); min-height: 100vh; }
 .order-card__actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 
 /* LOGIN CON CÓDIGO */
-.login { min-height: calc(100vh - 40px); display: grid; place-items: center; padding: 1.5rem; }
-.login__box { position: relative; width: min(380px, 100%); display: grid; gap: 1rem; padding: 2rem 0; text-align: center; }
-.login__box img { width: 190px; height: auto; margin-inline: auto; }
+.login { min-height: calc(100vh - 40px); display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; }
+.login__brand { width: 100%; padding: 1.5rem; }
+.login__box { position: relative; width: min(380px, 100% - 3rem); display: grid; gap: 1rem; padding: 1.5rem 0 2rem; text-align: center; }
+.login__brand img { width: 190px; height: auto; margin-inline: auto; }
 .pin-display { display: flex; justify-content: center; gap: .6rem; }
 .pin-display span { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--muted); }
 .pin-display span.on { background: var(--red); border-color: var(--red); }

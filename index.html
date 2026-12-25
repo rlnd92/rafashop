@@ -31,10 +31,10 @@
         </div>
 
         <!-- HEADER -->
-        <header class="site-header">
+        <header class="site-header on-light">
             <div class="container">
                 <a class="brand" href="#inicio" aria-label="Rafa Shop, inicio">
-                    <img class="logo" src="assets/img/rafashop-horizontal.svg" alt="" width="133" height="56">
+                    <img src="assets/img/rafashop-horizontal.svg" alt="" width="133" height="56">
                 </a>
                 <nav class="site-nav" aria-label="Principal">
                     <a href="#ofertas">Ofertas</a>
@@ -57,32 +57,36 @@
         </header>
 
         <!-- PROMOS DEL DÍA -->
-        <div class="promo-strip" id="promo-strip" aria-label="Promociones de hoy" hidden>
-            <div class="promo-strip__track" id="promo-track"></div>
+        <div class="top-band on-light">
+            <div class="promo-strip" id="promo-strip" aria-label="Promociones de hoy" hidden>
+                <div class="promo-strip__track" id="promo-track"></div>
+            </div>
         </div>
 
         <main id="inicio">
             <!-- HERO -->
-            <section class="hero" aria-labelledby="hero-title">
-                <div class="container">
-                    <img class="hero__logo logo" src="assets/img/rafashop-logo.svg" alt="Logo de Rafa Shop: cabeza de águila con estrellas y franjas rojas" width="460" height="440">
-                    <div class="hero__text">
-                        <p class="kicker" id="hero-region">Valencia, estado Carabobo</p>
-                        <h1 id="hero-title">Tu moda, en la calle y en la <em>cancha</em></h1>
-                        <p class="hero__slogan"><b id="hero-slogan">Ropa casual y deportiva.</b> <span id="hero-tagline"></span></p>
-                        <div class="hero__actions">
-                            <a class="btn btn--hot btn--big" href="#catalogo">Ver catálogo</a>
-                            <a class="btn btn--big btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg> WhatsApp</a>
-                        </div>
-                        <p class="store-status" id="store-status">Cargando horario…</p>
-                        <div class="hero__stats">
-                            <div><b id="stat-products">23</b>modelos</div>
-                            <div><b id="stat-brands">4</b>líneas propias</div>
-                            <div><b>$<span id="stat-delivery">3</span></b>delivery</div>
+            <div class="top-band top-band--end on-light">
+                <section class="hero" aria-labelledby="hero-title">
+                    <div class="container">
+                        <img class="hero__logo" src="assets/img/rafashop-logo.svg" alt="Logo de Rafa Shop: cabeza de águila con estrellas y franjas rojas" width="460" height="440">
+                        <div class="hero__text">
+                            <p class="kicker" id="hero-region">Valencia, estado Carabobo</p>
+                            <h1 id="hero-title">Tu moda, en la calle y en la <em>cancha</em></h1>
+                            <p class="hero__slogan"><b id="hero-slogan">Ropa casual y deportiva.</b> <span id="hero-tagline"></span></p>
+                            <div class="hero__actions">
+                                <a class="btn btn--hot btn--big" href="#catalogo">Ver catálogo</a>
+                                <a class="btn btn--big btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"/></svg> WhatsApp</a>
+                            </div>
+                            <p class="store-status" id="store-status">Cargando horario…</p>
+                            <div class="hero__stats">
+                                <div><b id="stat-products">23</b>modelos</div>
+                                <div><b id="stat-brands">4</b>líneas propias</div>
+                                <div><b>$<span id="stat-delivery">3</span></b>delivery</div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <!-- SEGUIMIENTO DEL PEDIDO -->
             <section class="section" id="seguimiento" aria-labelledby="track-title" hidden>
@@ -169,7 +173,6 @@
                 <div class="container">
                     <div class="points-card on-navy">
                         <div style="display:grid;gap:.75rem">
-                            <img class="points-logo" src="assets/img/rafashop-aguila.svg" alt="" width="110" height="91">
                             <h2 id="points-title">10 compras = <span class="points-accent" id="points-prize-short">20% off</span></h2>
                             <p id="points-rules">Cada compra de $50 o más suma 1 punto cuando confirmamos tu pago. Con 10 puntos tienes 20% de descuento en tu próxima compra.</p>
                             <form class="points-form" id="points-form">

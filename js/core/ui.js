@@ -162,8 +162,8 @@ export const mountPinLogin = (container, { title, subtitle = "", hint = "", leng
   let code = ""
   container.innerHTML = `
     <div class="login">
+      <div class="login__brand on-light"><img src="assets/img/rafashop-logo.svg" alt="Rafa Shop, Tu Moda"></div>
       <form class="login__box" autocomplete="off">
-        <div><img class="logo" src="assets/img/rafashop-logo.svg" alt="Rafa Shop, Tu Moda"></div>
         <div><h1 style="font-size:1.9rem">${esc(title)}</h1>${subtitle ? `<p class="muted">${esc(subtitle)}</p>` : ""}</div>
         <label class="sr-only" for="pin-input">Código</label>
         <input id="pin-input" class="sr-only" inputmode="numeric" maxlength="${length}" autocomplete="one-time-code">
