@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rafashop · Tienda de ropa</title>
+        <meta name="description" content="Tienda de ropa online.">
+        <meta name="theme-color" content="#ffffff">
+        <!-- DEMO: no indexar hasta que sea la versión real -->
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+        <!-- DEMO BANNER -->
+        <div class="demo-banner" role="note" id="demo-banner">
+            <strong>Demo</strong>
+            <span>Los pedidos son simulados: no llegan a la tienda ni se cobra nada.</span>
+            <a href="caja.html" target="_blank" rel="noopener">Caja ↗</a>
+            <a href="vendedor.html" target="_blank" rel="noopener">Vendedor ↗</a>
+            <a href="inventario.html" target="_blank" rel="noopener">Inventario ↗</a>
+            <a href="admin.html" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+
+        <div class="paused-banner" id="paused-banner" role="status" hidden>
+            ⏸ En este momento no estamos tomando pedidos online. Escríbenos por WhatsApp y te atendemos.
+        </div>
+
+        <!-- HEADER -->
+        <header class="site-header">
+            <div class="container">
+                <a class="brand" href="#inicio" aria-label="Rafashop, inicio">
+                    <span>Rafashop</span>
+                </a>
+                <nav class="site-nav" aria-label="Principal">
+                    <a href="#ofertas">Ofertas</a>
+                    <a href="#catalogo">Catálogo</a>
+                    <a href="#outfits">Outfits</a>
+                    <a href="#seguimiento" id="nav-orders" hidden>Mis pedidos</a>
+                    <a href="#puntos">Puntos</a>
+                    <a href="#resenas">Reseñas</a>
+                    <a href="#nosotros">Nosotros</a>
+                    <a href="#tienda">Tienda</a>
+                </nav>
+                <a class="nav-status" id="nav-status" href="#tienda" title="Horario de la tienda">
+                    <b id="nav-status-state">…</b><span id="nav-status-detail"></span>
+                </a>
+                <button type="button" class="cart-btn" id="cart-open" aria-haspopup="dialog" aria-controls="cart">
+                    🛒 <span class="sr-only">Carrito,</span> <span class="count" id="cart-count">0</span><span class="sr-only">productos</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- PROMOS DEL DÍA -->
+        <div class="promo-strip" id="promo-strip" aria-label="Promociones de hoy" hidden>
+            <div class="promo-strip__track" id="promo-track"></div>
+        </div>
+
+        <main id="inicio">
+            <!-- HERO -->
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="container">
+                    <div>
+                        <p class="kicker" id="hero-region">Ciudad</p>
+                        <h1 id="hero-title">Rafashop</h1>
+                    </div>
+                    <div style="display:grid;gap:1.1rem">
+                        <p class="hero__slogan"><b id="hero-slogan">Eslogan de la tienda.</b> <span id="hero-tagline">Descripción breve.</span></p>
+                        <p class="store-status" id="store-status" role="status">Cargando horario…</p>
+                        <div class="hero__actions">
+                            <a class="btn btn--accent btn--big" href="#catalogo">Ver catálogo</a>
+                            <a class="btn btn--big btn--ghost" id="hero-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+                        </div>
+                        <div class="hero__stats">
+                            <div><b id="stat-products">+30</b>productos</div>
+                            <div><b id="stat-brands">10</b>marcas</div>
+                            <div><b>🛵 $<span id="stat-delivery">3</span></b>delivery</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEGUIMIENTO DEL PEDIDO -->
+            <section class="section" id="seguimiento" aria-labelledby="track-title" hidden>
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="track-title">Mis pedidos <small>Se actualiza solo, en tiempo real.</small></h2>
+                    </div>
+                    <div class="track-list" id="track-list" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- OFERTAS -->
+            <section class="section" id="ofertas" aria-labelledby="offers-title" hidden>
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="offers-title">Ofertas <small>Precios rebajados por tiempo limitado. Revisa en qué tallas aplica cada una.</small></h2>
+                    </div>
+                    <div class="product-grid offer-grid" id="offer-grid"></div>
+                </div>
+            </section>
+
+            <!-- CATÁLOGO -->
+            <section class="section" id="catalogo" aria-labelledby="catalog-title">
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="catalog-title">Catálogo <small>Elige talla y color: te mostramos lo que hay en tienda ahora mismo.</small></h2>
+                    </div>
+
+                    <div class="cat-filters">
+                        <div class="gender-row" id="gender-row" role="group" aria-label="Para quién"></div>
+                        <div class="cat-row" id="cat-row" role="group" aria-label="Secciones"></div>
+                        <div class="sub-row" id="sub-row" role="group" aria-label="Tipo de prenda" hidden></div>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="search">
+                            <label class="sr-only" for="search">Buscar productos</label>
+                            <input class="input" type="search" id="search" placeholder="Buscar por nombre, categoría o marca…" autocomplete="off">
+                        </div>
+                        <div class="filters" role="group" aria-label="Filtros">
+                            <label class="field"><span>Talla</span><select id="f-size"><option value="">Todas</option></select></label>
+                            <label class="field"><span>Color</span><select id="f-color"><option value="">Todos</option></select></label>
+                            <label class="field"><span>Marca</span><select id="f-brand"><option value="">Todas</option></select></label>
+                            <label class="field"><span>Precio</span>
+                                <select id="f-price">
+                                    <option value="">Cualquiera</option>
+                                    <option value="25">Hasta $25</option>
+                                    <option value="50">Hasta $50</option>
+                                    <option value="100">Hasta $100</option>
+                                    <option value="150">Hasta $150</option>
+                                </select>
+                            </label>
+                            <label class="field"><span>Ordenar</span>
+                                <select id="f-sort">
+                                    <option value="">Destacados</option>
+                                    <option value="price-asc">Precio: menor a mayor</option>
+                                    <option value="price-desc">Precio: mayor a menor</option>
+                                    <option value="new">Lo más nuevo</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="filters-actions">
+                            <span id="result-count" aria-live="polite"></span>
+                            <button type="button" class="btn btn--sm btn--ghost" id="clear-filters" hidden>✕ Quitar filtros</button>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="product-grid"></div>
+                </div>
+            </section>
+
+            <!-- OUTFITS -->
+            <section class="section" id="outfits" aria-labelledby="outfits-title" hidden>
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="outfits-title">Outfits <small>Combinaciones armadas con piezas del catálogo. Toca una pieza para elegir talla y color.</small></h2>
+                    </div>
+                    <div class="outfit-grid" id="outfit-grid"></div>
+                </div>
+            </section>
+
+            <!-- PROGRAMA DE PUNTOS -->
+            <section class="section" id="puntos" aria-labelledby="points-title">
+                <div class="container">
+                    <div class="points-card">
+                        <div style="display:grid;gap:.75rem">
+                            <p class="kicker">Puntos</p>
+                            <h2 id="points-title" style="font-size:clamp(1.8rem,6vw,2.6rem)">10 compras = <span class="points-accent" id="points-prize-short">20% off</span></h2>
+                            <p id="points-rules">Cada compra de $50 o más suma 1 punto cuando confirmamos tu pago. Con 10 puntos tienes 20% de descuento en tu próxima compra.</p>
+                            <form class="points-form" id="points-form">
+                                <label class="sr-only" for="points-phone">Tu teléfono</label>
+                                <input class="input" id="points-phone" type="tel" inputmode="tel" placeholder="Tu teléfono (0414-1234567)" autocomplete="tel">
+                                <button class="btn btn--accent" type="submit">Ver mis puntos</button>
+                            </form>
+                            <p id="points-result" aria-live="polite"></p>
+                        </div>
+                        <div class="points-grid" id="points-grid" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESEÑAS -->
+            <section class="section" id="resenas" aria-labelledby="reviews-title">
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="reviews-title">Lo que dicen <small id="reviews-avg"></small></h2>
+                    </div>
+                    <div class="reviews" id="reviews"></div>
+                </div>
+            </section>
+
+            <!-- NOSOTROS -->
+            <section class="section about" id="nosotros" aria-labelledby="about-title">
+                <div class="container">
+                    <div class="section__head">
+                        <h2 id="about-title">Nosotros <small>Texto provisional.</small></h2>
+                    </div>
+                    <div class="about__body">
+                        <p class="about__lead">Texto de presentación de la tienda (pendiente).</p>
+                        <ul class="about__pillars">
+                            <li><b>Punto 1</b><span>Descripción pendiente.</span></li>
+                            <li><b>Punto 2</b><span>Descripción pendiente.</span></li>
+                            <li><b>Punto 3</b><span>Descripción pendiente.</span></li>
+                        </ul>
+                        <div class="hero__actions">
+                            <a class="btn btn--accent" href="#tienda">Visítanos</a>
+                            <a class="btn btn--ghost" id="about-wa" href="#" target="_blank" rel="noopener">💬 Escríbenos</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="site-footer" id="tienda">
+            <div class="container">
+                <div style="display:grid;gap:.75rem">
+                    <a class="brand" href="#inicio"><span>Rafashop</span></a>
+                    <p class="muted" id="footer-address"></p>
+                    <p><a id="footer-map" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a></p>
+                </div>
+                <div>
+                    <h2>Horario</h2>
+                    <table class="hours" id="hours"><caption class="sr-only">Horario de la tienda</caption></table>
+                </div>
+                <div>
+                    <h2>Síguenos</h2>
+                    <ul>
+                        <li><a id="footer-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+                        <li><a id="footer-ig" href="#" target="_blank" rel="noopener">📸 Instagram</a></li>
+                        <li><a id="footer-tt" href="#" target="_blank" rel="noopener">🎵 TikTok</a></li>
+                    </ul>
+                    <p class="muted" style="margin-top:1rem;font-size:.85rem">Pagos: Pago móvil · Zelle · Binance · Efectivo<br>Cambios en 7 días con tu ticket.</p>
+                </div>
+                <div class="store-map">
+                    <h2>Ubicación</h2>
+                    <div class="store-map__frame"><iframe id="store-map" title="Mapa: ubicación de la tienda Rafashop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+                </div>
+            </div>
+        </footer>
+
+        <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬 <span>WhatsApp</span></a>
+
+        <!-- FICHA DE PRODUCTO -->
+        <dialog class="modal" id="product-dialog" aria-labelledby="pdp-title">
+            <div class="modal__head">
+                <h2 id="pdp-title">Producto</h2>
+                <button type="button" class="icon-btn" data-close aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal__body" id="pdp-body"></div>
+        </dialog>
+
+        <!-- CARRITO / PEDIDO -->
+        <div class="drawer-backdrop" id="cart-backdrop"></div>
+        <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+            <div class="drawer__head">
+                <h2 id="cart-title">Tu carrito</h2>
+                <button type="button" class="icon-btn" id="cart-close" aria-label="Cerrar carrito">✕</button>
+            </div>
+            <div style="padding:0 1.25rem;margin-top:.8rem">
+                <div class="steps" id="cart-steps"><span>1. Carrito</span><span>2. Tus datos</span><span>3. Listo</span></div>
+            </div>
+            <div class="drawer__body" id="cart-body"></div>
+            <div class="drawer__foot" id="cart-foot"></div>
+        </aside>
+
+        <script type="module" src="js/pages/index.js"></script>
+    </body>
+</html>

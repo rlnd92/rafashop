@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <title>Vendedor · Rafashop</title>
+        <meta name="theme-color" content="#ffffff">
+        <!-- Panel interno: nunca debe aparecer en buscadores -->
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/panel.css">
+        <link rel="stylesheet" href="css/vendedor.css">
+    </head>
+    <body class="panel panel--vendedor">
+        <!-- DEMO BANNER -->
+        <div class="demo-banner" role="note" id="demo-banner">
+            <strong>Demo</strong>
+            <span>App de vendedores simulada.</span>
+            <a href="caja.html" target="_blank" rel="noopener">Caja ↗</a>
+            <a href="index.html" target="_blank" rel="noopener">Sitio ↗</a>
+        </div>
+
+        <div id="login"></div>
+
+        <div id="app" hidden>
+            <header class="v-header">
+                <div class="panel-brand">
+                    <div><h1 id="v-hello">Hola</h1><p>Vendedor · Rafashop</p></div>
+                </div>
+                <button type="button" class="btn btn--sm btn--ghost" id="logout">Salir</button>
+            </header>
+
+            <main class="v-main">
+                <!-- CATÁLOGO -->
+                <section id="view-catalogo" role="tabpanel" aria-labelledby="tab-catalogo" class="v-view">
+                    <label class="sr-only" for="v-search">Buscar producto</label>
+                    <input class="input v-search" type="search" id="v-search" placeholder="🔎 Buscar nombre, marca o SKU" autocomplete="off">
+                    <div class="chips v-cats" id="v-cats" role="group" aria-label="Categorías"></div>
+                    <div class="v-list" id="v-list"></div>
+                </section>
+
+                <!-- ESCANEAR -->
+                <section id="view-escanear" role="tabpanel" aria-labelledby="tab-escanear" class="v-view" hidden>
+                    <div class="card">
+                        <h2 style="font-size:1.3rem">Escanear producto</h2>
+                        <p class="muted">Escanea la etiqueta con la cámara o escribe el código (SKU) que aparece debajo del código de barras.</p>
+                        <div class="v-camera" id="v-camera" hidden><video id="v-video" playsinline muted></video><span class="v-camera__line"></span></div>
+                        <button type="button" class="btn btn--block" id="v-cam-btn" hidden>📷 Usar la cámara</button>
+                        <form class="toolbar-row" id="v-scan-form">
+                            <label class="field field--grow"><span>Código</span><input name="code" id="v-code" autocomplete="off" placeholder="Ej.: RS1001" style="text-transform:uppercase"></label>
+                            <button class="btn btn--accent" type="submit">Buscar</button>
+                        </form>
+                        <button type="button" class="btn btn--ghost" id="v-simulate">🎲 Simular escaneo (demo)</button>
+                        <p id="v-scan-result" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- CARRITO -->
+                <section id="view-carrito" role="tabpanel" aria-labelledby="tab-carrito" class="v-view" hidden></section>
+
+                <!-- MIS PEDIDOS -->
+                <section id="view-pedidos" role="tabpanel" aria-labelledby="tab-pedidos" class="v-view" hidden></section>
+            </main>
+
+            <nav class="v-nav" role="tablist" aria-label="Secciones">
+                <button type="button" role="tab" id="tab-catalogo" aria-controls="view-catalogo" aria-selected="true"><span aria-hidden="true">👕</span>Catálogo</button>
+                <button type="button" role="tab" id="tab-escanear" aria-controls="view-escanear" aria-selected="false" tabindex="-1"><span aria-hidden="true">📷</span>Escanear</button>
+                <button type="button" role="tab" id="tab-carrito" aria-controls="view-carrito" aria-selected="false" tabindex="-1"><span aria-hidden="true">🛒</span>Carrito <b class="count-badge" id="v-cart-count" hidden></b></button>
+                <button type="button" role="tab" id="tab-pedidos" aria-controls="view-pedidos" aria-selected="false" tabindex="-1"><span aria-hidden="true">🧾</span>Mis pedidos <b class="count-badge" id="v-orders-count" hidden></b></button>
+            </nav>
+        </div>
+
+        <script type="module" src="js/pages/vendedor.js"></script>
+    </body>
+</html>

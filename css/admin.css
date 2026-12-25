@@ -1,0 +1,16 @@
+/* admin.css — Panel del encargado (y página de inventario). Se apoya en panel.css. */
+
+dialog.modal--wide { width: min(980px, 100% - 1.5rem); }
+.editor-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chips .chip small { opacity: .65; font-size: .75rem; }
+.chip input[type="checkbox"] { width: 1rem; height: 1rem; }
+.price-input { font-weight: 700; }
+details summary { cursor: pointer; color: var(--muted); }
+details[open] summary { color: var(--text); }
+.panel--admin .store-status { font-size: .8rem; }
+.movement-delta { font-weight: 800; font-variant-numeric: tabular-nums; }
+.movement-delta.is-plus { color: var(--ok); }
+.movement-delta.is-minus { color: var(--danger); }
+.reviews { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.panel--inventario #view-stock .data-table > tbody > tr > td { vertical-align: top; }

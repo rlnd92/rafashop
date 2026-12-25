@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Caja · Rafashop</title>
+        <meta name="theme-color" content="#ffffff">
+        <!-- Panel interno: nunca debe aparecer en buscadores -->
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/panel.css">
+        <link rel="stylesheet" href="css/caja.css">
+    </head>
+    <body class="panel panel--caja">
+        <!-- DEMO BANNER -->
+        <div class="demo-banner" role="note" id="demo-banner">
+            <strong>Demo</strong>
+            <span>Caja simulada: muestra los pedidos hechos en este navegador.</span>
+            <a href="index.html" target="_blank" rel="noopener">Sitio ↗</a>
+            <a href="vendedor.html" target="_blank" rel="noopener">Vendedor ↗</a>
+            <a href="inventario.html" target="_blank" rel="noopener">Inventario ↗</a>
+            <a href="admin.html" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+
+        <header class="panel-header">
+            <div class="panel-brand">
+                <div><h1>Rafashop</h1><p>Caja</p></div>
+            </div>
+            <dl class="panel-stats" aria-live="polite">
+                <div><dt>En curso</dt><dd id="stat-active">0</dd></div>
+                <div><dt>Por cobrar</dt><dd id="stat-pending">$0</dd></div>
+                <div><dt>Cobrado hoy</dt><dd id="stat-total">$0</dd></div>
+            </dl>
+            <div class="panel-actions">
+                <span class="panel-clock" id="panel-clock"></span>
+                <button type="button" class="btn btn--sm" id="sound-toggle" aria-pressed="false">🔕 Activar sonido</button>
+                <button type="button" class="btn btn--sm btn--accent" id="test-order">+ Pedido de prueba</button>
+            </div>
+        </header>
+
+        <nav class="panel-tabs" role="tablist" aria-label="Secciones de la caja">
+            <button type="button" role="tab" id="tab-pedidos" aria-controls="view-pedidos" aria-selected="true">🧾 Pedidos <span class="count-badge" id="badge-new" hidden></span></button>
+            <button type="button" role="tab" id="tab-venta" aria-controls="view-venta" aria-selected="false" tabindex="-1">🛒 Venta en tienda</button>
+            <button type="button" role="tab" id="tab-puntos" aria-controls="view-puntos" aria-selected="false" tabindex="-1">⭐ Puntos</button>
+            <button type="button" role="tab" id="tab-cierre" aria-controls="view-cierre" aria-selected="false" tabindex="-1">🔒 Cierre de caja</button>
+        </nav>
+
+        <!-- PEDIDOS: columnas por estado -->
+        <main>
+            <section class="board" id="view-pedidos" role="tabpanel" aria-labelledby="tab-pedidos" tabindex="0"></section>
+
+            <!-- VENTA PRESENCIAL -->
+            <section id="view-venta" role="tabpanel" aria-labelledby="tab-venta" hidden>
+                <div class="pos">
+                    <div style="display:grid;gap:1rem">
+                        <div class="toolbar-row">
+                            <label class="field field--grow"><span>Buscar o escanear código</span>
+                                <input type="search" id="pos-search" placeholder="Nombre, marca o SKU (Enter agrega)" autocomplete="off"></label>
+                        </div>
+                        <div class="chips" id="pos-cats" role="group" aria-label="Categorías"></div>
+                        <div class="pos-grid" id="pos-grid"></div>
+                    </div>
+                    <aside class="card pos__cart" aria-labelledby="pos-cart-title">
+                        <div class="section-title"><h2 id="pos-cart-title" style="font-size:1.2rem">Venta actual</h2>
+                            <button type="button" class="btn btn--sm btn--ghost" id="pos-clear">Vaciar</button></div>
+                        <div class="pos-lines" id="pos-lines"></div>
+                        <div class="grid-2" style="gap:.6rem">
+                            <label class="field"><span>Cliente (opcional)</span><input id="pos-name" autocomplete="off" placeholder="Nombre"></label>
+                            <label class="field"><span>Teléfono (para puntos)</span><input id="pos-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="0414-1234567"></label>
+                        </div>
+                        <div id="pos-points"></div>
+                        <fieldset class="field"><legend>Forma de pago</legend><div class="chips" id="pos-methods"></div></fieldset>
+                        <label class="field" id="pos-ref-field"><span>Referencia</span><input id="pos-ref" inputmode="numeric" maxlength="12" placeholder="Últimos dígitos"></label>
+                        <div id="pos-totals"></div>
+                        <p class="field-error" id="pos-error" role="alert"></p>
+                        <button type="button" class="btn btn--accent btn--big btn--block" id="pos-charge">Cobrar</button>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- PUNTOS -->
+            <section class="panel-main" id="view-puntos" role="tabpanel" aria-labelledby="tab-puntos" tabindex="0" hidden></section>
+
+            <!-- CIERRE DE CAJA -->
+            <section class="panel-main" id="view-cierre" role="tabpanel" aria-labelledby="tab-cierre" tabindex="0" hidden></section>
+        </main>
+
+        <!-- CONFIRMAR PAGO -->
+        <dialog class="modal" id="pay-dialog" aria-labelledby="pay-title" style="width:min(480px,100% - 1.5rem)">
+            <form id="pay-form">
+                <div class="modal__head"><h2 id="pay-title">Confirmar pago</h2><button type="button" class="icon-btn" data-close aria-label="Cerrar">✕</button></div>
+                <div class="modal__body" id="pay-body"></div>
+                <div class="modal__foot">
+                    <button type="button" class="btn" data-close>Cancelar</button>
+                    <button type="submit" class="btn btn--accent">✓ Pago verificado</button>
+                </div>
+            </form>
+        </dialog>
+
+        <script type="module" src="js/pages/caja.js"></script>
+    </body>
+</html>

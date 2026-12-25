@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inventario · Rafashop</title>
+        <meta name="theme-color" content="#ffffff">
+        <!-- Panel interno: nunca debe aparecer en buscadores -->
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/panel.css">
+        <link rel="stylesheet" href="css/admin.css">
+    </head>
+    <body class="panel panel--inventario">
+        <!-- DEMO BANNER -->
+        <div class="demo-banner" role="note" id="demo-banner">
+            <strong>Demo</strong>
+            <span>Inventario simulado: los cambios se ven en el sitio, la caja y los vendedores.</span>
+            <a href="admin.html" target="_blank" rel="noopener">Admin ↗</a>
+            <a href="caja.html" target="_blank" rel="noopener">Caja ↗</a>
+            <a href="index.html" target="_blank" rel="noopener">Sitio ↗</a>
+        </div>
+
+        <div id="login"></div>
+
+        <div id="app" hidden>
+            <header class="panel-header">
+                <div class="panel-brand">
+                    <div><h1>Rafashop</h1><p>Inventario</p></div>
+                </div>
+                <dl class="panel-stats" aria-live="polite">
+                    <div><dt>Unidades</dt><dd id="stat-units">0</dd></div>
+                    <div><dt>En cero</dt><dd id="stat-zero">0</dd></div>
+                    <div><dt>Stock bajo</dt><dd id="stat-low">0</dd></div>
+                </dl>
+                <div class="panel-actions"><button type="button" class="btn btn--sm btn--ghost" id="logout">Salir</button></div>
+            </header>
+
+            <nav class="panel-tabs" role="tablist" aria-label="Secciones del inventario">
+                <button type="button" role="tab" id="tab-stock" aria-controls="view-stock" aria-selected="true">📦 Stock</button>
+                <button type="button" role="tab" id="tab-movimientos" aria-controls="view-movimientos" aria-selected="false" tabindex="-1">📥 Entradas / salidas</button>
+                <button type="button" role="tab" id="tab-alertas" aria-controls="view-alertas" aria-selected="false" tabindex="-1">⚠ Alertas <span class="count-badge" id="badge-low" hidden></span></button>
+                <button type="button" role="tab" id="tab-transferencias" aria-controls="view-transferencias" aria-selected="false" tabindex="-1">🔁 Transferencias</button>
+            </nav>
+
+            <main>
+                <section class="panel-main" id="view-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0"></section>
+                <section class="panel-main" id="view-movimientos" role="tabpanel" aria-labelledby="tab-movimientos" tabindex="0" hidden></section>
+                <section class="panel-main" id="view-alertas" role="tabpanel" aria-labelledby="tab-alertas" tabindex="0" hidden></section>
+                <section class="panel-main" id="view-transferencias" role="tabpanel" aria-labelledby="tab-transferencias" tabindex="0" hidden></section>
+            </main>
+        </div>
+
+        <script type="module" src="js/pages/inventario.js"></script>
+    </body>
+</html>
