@@ -71,10 +71,24 @@ const mapEmbedURL = () => {
     : `https://www.google.com/maps?q=${q}&z=16&hl=es&output=embed`
 }
 
+// Portada: "Abierto ahora", cuánto falta para cerrar y el avance de la jornada
+const statusCard = ({ open, hours, label }) => {
+  if (!open) {
+    const [state, detail = ""] = label.split(" · ")
+    return `<span class="status__text"><b>${esc(state)}</b>${detail ? `<span>${esc(detail[0].toUpperCase() + detail.slice(1))}</span>` : ""}</span>`
+  }
+  const [start, end] = [hours.open, hours.close].map(t => { const [h, m] = t.split(":").map(Number); return h * 60 + m })
+  const now = storeTime().minutes
+  const left = end - now
+  const time = [Math.floor(left / 60) && `${Math.floor(left / 60)} h`, left % 60 && `${left % 60} min`].filter(Boolean).join(" ")
+  return `<span class="status__text"><b>Abierto ahora</b><span>Cierra en ${time}, a las ${esc(hours.close)}</span>
+    <span class="status__bar" aria-hidden="true"><i style="width:${Math.round((now - start) / (end - start) * 100)}%"></i></span></span>`
+}
+
 const renderStatus = () => {
   const status = isStoreOpen(settings)
   const el = $("#store-status")
-  el.textContent = status.label
+  el.innerHTML = statusCard(status)
   el.classList.toggle("is-open", status.open)
   // Navbar: "Abierto" + "hasta las 20:00" (el detalle se oculta en pantallas pequeñas)
   const [state, ...detail] = status.label.split(" · ")

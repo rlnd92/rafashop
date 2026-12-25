@@ -21,10 +21,13 @@ python3 -m http.server 8001
 |---|---|---|
 | Azul marino | `#0A2E73` | Texto, subrayados, portada y pie |
 | Rojo | `#ED1C24` | Acción principal, ofertas, estado activo |
-| Blanco | `#FFFFFF` | Fondo y texto sobre azul |
+| Blanco | `#FFFFFF` | Logo y superficies que flotan: fotos, campos, diálogos |
+| Blanco hueso | `#F5F5F7` | Fondo general y texto sobre azul |
+| Verde WhatsApp | `#25D366` | Solo el botón flotante de WhatsApp |
 
-- Los tokens están al inicio de `css/styles.css`. Los demás tonos son mezclas de estos tres.
-- Las secciones y tarjetas no llevan caja ni esquinas redondeadas: cierran con `--rule` (línea) y `--rule-shadow` (sombra).
+- Los tokens están al inicio de `css/styles.css`. Los demás tonos son mezclas de estos.
+- Ninguna esquina es recta: los controles son píldoras (`--pill`) y las superficies usan `--radius-sm/md/lg`.
+- Las secciones y tarjetas cierran con un subrayado de puntas redondas con sombra (bloque "Subrayado con sombra" de `styles.css`).
 - Logo en `assets/img/`: `rafashop-logo`, `rafashop-horizontal` (ambos con versión `-blanco` para fondo azul), `rafashop-aguila` y `favicon`. Son SVG trazados desde `logo.png`; los PNG originales traen el damero de transparencia pintado y no se usan en las páginas.
 - Tipografía: Barlow y Barlow Condensed (`assets/fonts/`, licencia OFL).
 - El horario y las promociones se calculan con la hora de Venezuela, aunque la página se abra desde otro país.
