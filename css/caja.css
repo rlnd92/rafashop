@@ -4,6 +4,6 @@
 .panel--caja .order-card .btn--sm { min-height: 36px; }
 .panel--caja .pos__cart .chips .chip { min-height: 36px; font-size: .85rem; }
 .panel--caja .pos__cart { max-height: calc(100vh - 160px); overflow: auto; }
-.panel--caja #pos-cats { overflow-x: auto; flex-wrap: nowrap; padding-bottom: .3rem; }
+.panel--caja #pos-cats { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; padding-bottom: .9rem; }
 .panel--caja .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
 @media (max-width: 999px) { .panel--caja .pos__cart { max-height: none; } }

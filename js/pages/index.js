@@ -741,6 +741,39 @@ const renderReviews = () => {
 }
 
 // ========================
+// MENÚ: marca la sección que se está viendo
+// ========================
+
+const siteNav = $(".site-nav")
+const markSection = () => {
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  const line = atEnd ? Infinity : window.innerHeight * .4
+  // La última sección visible cuyo inicio ya pasó la línea (el orden del menú no es el de la página)
+  let active = null, best = -Infinity
+  $$("a", siteNav).forEach(a => {
+    const sec = $(a.getAttribute("href"))
+    if (!sec || sec.hidden) return
+    const { top } = sec.getBoundingClientRect()
+    if (top <= line && top > best) { best = top; active = a }
+  })
+  const previous = $("[aria-current]", siteNav)
+  if (active === previous) return
+  previous?.removeAttribute("aria-current")
+  if (!active) return
+  active.setAttribute("aria-current", "location")
+  // En el teléfono el menú se desliza: centra el enlace activo
+  siteNav.scrollTo({ left: active.offsetLeft - siteNav.offsetLeft - (siteNav.clientWidth - active.offsetWidth) / 2 })
+}
+let markPending = false
+const queueMark = () => {
+  if (markPending) return
+  markPending = true
+  requestAnimationFrame(() => { markPending = false; markSection() })
+}
+window.addEventListener("scroll", queueMark, { passive: true })
+window.addEventListener("resize", queueMark)
+
+// ========================
 // TIEMPO REAL
 // ========================
 
@@ -765,3 +798,4 @@ renderCatalog()
 renderCartCount()
 renderTracking()
 renderReviews()
+markSection()

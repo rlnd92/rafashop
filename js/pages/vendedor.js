@@ -36,8 +36,8 @@ const saveCart = () => { saveData(`${CART_KEY}-${seller.id}`, cart); renderCount
 
 const renderCatalog = () => {
   const q = $("#v-search").value.trim().toLowerCase()
-  $("#v-cats").innerHTML = [{ id: "", icon: "🛍️", name: "Todo" }, ...getCategories()].map(c =>
-    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.icon} ${esc(c.name)}</button>`).join("")
+  $("#v-cats").innerHTML = [{ id: "", name: "Todo" }, ...getCategories()].map(c =>
+    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${esc(c.name)}</button>`).join("")
   const s = getSettings()
   const list = getCatalog().filter(p => (!cat || p.category === cat) && (!q || `${p.name} ${p.brand} ${p.sku}`.toLowerCase().includes(q)))
   $("#v-list").innerHTML = list.map(p => {

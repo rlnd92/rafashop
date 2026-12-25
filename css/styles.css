@@ -47,6 +47,8 @@
     /* Subrayado con sombra (lo dibuja .underline y su lista de selectores) */
     --rule-shadow: 0 6px 12px color-mix(in srgb, var(--navy) 45%, transparent);
     --rule-shadow-hot: 0 6px 14px color-mix(in srgb, var(--red) 60%, transparent);
+    /* Resplandor neón de los selectores (ver SELECTORES) */
+    --neon: 0 0 5px color-mix(in srgb, var(--red) 75%, transparent), 0 0 14px color-mix(in srgb, var(--red) 55%, transparent), 0 3px 22px color-mix(in srgb, var(--red) 40%, transparent);
 
     --font-display: "Squada One", "Barlow Condensed", "Arial Narrow", sans-serif;
     --font-heading: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -85,6 +87,7 @@
     --scrim: rgb(0 0 0 / .65);
     --rule-shadow: 0 6px 14px rgb(0 0 0 / .7);
     --rule-shadow-hot: 0 6px 16px color-mix(in srgb, var(--red) 70%, transparent);
+    --neon: 0 0 6px var(--red), 0 0 16px color-mix(in srgb, var(--red) 80%, transparent), 0 2px 28px color-mix(in srgb, var(--red) 60%, transparent);
     --shadow: 0 20px 50px rgb(0 0 0 / .6);
     --shadow-soft: none;
     color-scheme: dark;
@@ -166,6 +169,37 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
     background: var(--line-strong); box-shadow: var(--rule-shadow); transition: background-color .25s, box-shadow .25s;
 }
 .product-card:hover::after, .outfit:hover::after { background: var(--red); box-shadow: var(--rule-shadow-hot); }
+
+/* ========== SELECTORES ========== */
+
+/* Menú, pestañas de los paneles y filtros por sección: texto con subrayado rojo neón.
+   Los .chip sueltos (tallas, colores, formas de pago) siguen siendo píldoras.
+   Los contenedores con scroll llevan padding inferior para no recortar el resplandor. */
+:is(.site-nav a, .panel-tabs [role="tab"], .v-nav [role="tab"], .cat-filters .chip, .chips[role="group"] .chip) {
+    position: relative; border-radius: var(--radius-sm); background: none; color: var(--muted); transition: color .2s;
+}
+:is(.site-nav a, .panel-tabs [role="tab"], .v-nav [role="tab"], .cat-filters .chip, .chips[role="group"] .chip)::after {
+    content: ""; position: absolute; inset: auto var(--rule-inset, .75rem) var(--rule-bottom, 2px); height: 3px; border-radius: var(--pill);
+    background: var(--line-strong); opacity: 0; transform: scaleX(.3);
+    transition: transform .3s var(--ease), opacity .2s, background-color .2s, box-shadow .3s;
+}
+:is(.site-nav a, .panel-tabs [role="tab"], .v-nav [role="tab"], .cat-filters .chip, .chips[role="group"] .chip):is(:hover, [aria-current], [aria-selected="true"], [aria-pressed="true"]) { background: none; color: var(--text); }
+:is(.site-nav a, .panel-tabs [role="tab"], .v-nav [role="tab"], .cat-filters .chip, .chips[role="group"] .chip):hover::after { opacity: .45; transform: scaleX(.6); }
+:is(.site-nav a, .panel-tabs [role="tab"], .v-nav [role="tab"], .cat-filters .chip, .chips[role="group"] .chip):is([aria-current], [aria-selected="true"], [aria-pressed="true"])::after {
+    opacity: 1; transform: none; background: var(--red); box-shadow: var(--neon);
+}
+
+/* Todos / Damas / Caballeros / Niños: subrayado azul, para distinguirlos de las secciones de abajo (rojo) */
+#gender-row { --gender-rule: var(--navy); }
+[data-theme="dark"] #gender-row { --gender-rule: #3B78F5; } /* azul más claro: el marino no se ve sobre negro */
+#gender-row .chip[aria-pressed="true"]::after {
+    background: var(--gender-rule);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--gender-rule) 75%, transparent), 0 0 14px color-mix(in srgb, var(--gender-rule) 55%, transparent), 0 3px 22px color-mix(in srgb, var(--gender-rule) 40%, transparent);
+}
+
+/* Íconos de assets/img/icons.svg: toman el color del texto, y rojo en la pestaña activa */
+.icon { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: color .2s; }
+[aria-selected="true"] > .icon { color: var(--red); }
 
 /* ========== DEMO BANNER ========== */
 
@@ -311,9 +345,8 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .brand { display: block; flex: none; text-decoration: none; }
 .brand img { height: 56px; width: auto; }
 /* En pantallas pequeñas el menú baja a una segunda fila deslizable */
-.site-nav { order: 9; display: flex; gap: .15rem; width: 100%; padding-bottom: .5rem; overflow-x: auto; scrollbar-width: none; }
-.site-nav a { flex: none; padding: .4rem .75rem; border-radius: var(--pill); text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--text); transition: background-color .2s; }
-.site-nav a:hover { background: var(--surface-3); }
+.site-nav { order: 9; display: flex; gap: .15rem; width: 100%; padding-bottom: .75rem; overflow-x: auto; scrollbar-width: none; }
+.site-nav a { flex: none; padding: .4rem .75rem; text-decoration: none; font-weight: 600; font-size: .95rem; }
 @media (min-width: 1100px) { .site-nav { order: 0; width: auto; padding-bottom: 0; margin-left: auto; overflow: visible; } }
 .cart-btn {
     display: inline-flex; align-items: center; gap: .5rem;

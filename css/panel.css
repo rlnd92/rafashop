@@ -20,11 +20,8 @@ body.panel { background: var(--bg); min-height: 100vh; }
 .panel-clock { font-family: var(--font-heading); font-size: 1.2rem; color: var(--muted); }
 
 /* PESTAÑAS */
-.panel-tabs { display: flex; gap: .25rem; overflow-x: auto; padding: 0 1.25rem; background: var(--bg); border-bottom: 1px solid var(--line); }
-.panel-tabs [role="tab"] { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .85rem 1rem; border: 0; background: none; color: var(--muted); white-space: nowrap; font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; }
-.panel-tabs [role="tab"]:hover { color: var(--text); }
-.panel-tabs [role="tab"][aria-selected="true"] { color: var(--text); }
-.panel-tabs [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; left: .6rem; right: .6rem; bottom: 0; height: 3px; border-radius: var(--pill); background: var(--red); box-shadow: var(--rule-shadow-hot); }
+.panel-tabs { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding: 0 1.25rem .75rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.panel-tabs [role="tab"] { flex: none; display: inline-flex; align-items: center; gap: .5rem; padding: .7rem .75rem; border: 0; white-space: nowrap; font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; }
 .count-badge { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 .4rem; border-radius: var(--pill); background: var(--red); color: var(--white); font-size: .75rem; font-weight: 700; }
 
 .panel-main { padding: 1.25rem; display: grid; gap: 1.25rem; align-content: start; max-width: 1400px; margin-inline: auto; }

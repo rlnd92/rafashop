@@ -184,8 +184,8 @@ let posMethod = "efectivo"
 const renderPosCatalog = () => {
   const q = $("#pos-search").value.trim().toLowerCase()
   const cats = getCategories()
-  $("#pos-cats").innerHTML = [{ id: "", icon: "🛍️", name: "Todo" }, ...cats].map(c =>
-    `<button type="button" class="chip" data-pos-cat="${c.id}" aria-pressed="${posCat === c.id}">${c.icon} ${esc(c.name)}</button>`).join("")
+  $("#pos-cats").innerHTML = [{ id: "", name: "Todo" }, ...cats].map(c =>
+    `<button type="button" class="chip" data-pos-cat="${c.id}" aria-pressed="${posCat === c.id}">${esc(c.name)}</button>`).join("")
   const list = getCatalog().filter(p => (!posCat || p.category === posCat) && (!q || `${p.name} ${p.brand} ${p.sku}`.toLowerCase().includes(q)))
   $("#pos-grid").innerHTML = list.map(p => `
     <button type="button" class="pos-item" data-pos-add="${p.value}" ${p.totalStock ? "" : "disabled"}>
