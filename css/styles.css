@@ -3,7 +3,7 @@
    mezcla de esos tres (color-mix), nunca un color nuevo. Las muestras de color de las prendas
    (colorHex en data.js) son la única excepción.
    El fondo es blanco hueso (--bone); el blanco puro queda para lo que flota encima (fotos, campos,
-   diálogos). El verde de WhatsApp solo se usa en su botón.
+   diálogos). El verde se reserva para WhatsApp y para indicar que la tienda está abierta.
    Lenguaje visual: ninguna esquina recta. Los controles son píldoras, las superficies usan
    --radius-*, y las secciones y tarjetas cierran con un subrayado de puntas redondas con sombra. Claro por defecto, [data-theme="dark"] = oscuro. */
 
@@ -14,6 +14,9 @@
 @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
 
+/* La más parecida a la tipografía del logo: A en arco, trazo grueso y esquinas suavizadas */
+@font-face { font-family: "Squada One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/squada-one-latin-400-normal.woff2") format("woff2"); }
+
 /* ========== TOKENS ========== */
 
 :root {
@@ -23,6 +26,7 @@
     --white: #FFFFFF;
     --bone: #F5F5F7;
     --whatsapp: #25D366;
+    --live: #25D366; /* tienda abierta */
 
     --bg: var(--bone);
     --surface: var(--white);
@@ -43,6 +47,7 @@
     --rule-shadow: 0 6px 12px color-mix(in srgb, var(--navy) 45%, transparent);
     --rule-shadow-hot: 0 6px 14px color-mix(in srgb, var(--red) 60%, transparent);
 
+    --font-display: "Squada One", "Barlow Condensed", "Arial Narrow", sans-serif;
     --font-heading: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
     --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --radius-sm: 12px;
@@ -95,6 +100,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; line-height: 1.05; }
 h1, h2 { text-transform: uppercase; letter-spacing: .01em; }
+/* Squada One solo tiene un grosor: 400 evita la negrita artificial */
+h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-family: var(--font-display); font-weight: 400; }
 
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: var(--radius-sm); }
 ::selection { background: var(--red); color: var(--white); }
@@ -122,9 +129,9 @@ h1, h2 { text-transform: uppercase; letter-spacing: .01em; }
 
 /* ========== SUBRAYADO CON SOMBRA ========== */
 
-.section__head, .product-card, .review, .outfit, .about__pillars li, .site-footer h2, .empty-state,
+.section__head, .product-card, .review, .outfit, .about__pillars li, .tile h2, .empty-state,
 .card, .kpi, .column__head { position: relative; }
-.section__head::after, .product-card::after, .review::after, .outfit::after, .about__pillars li::after, .site-footer h2::after, .empty-state::after,
+.section__head::after, .product-card::after, .review::after, .outfit::after, .about__pillars li::after, .tile h2::after, .empty-state::after,
 .card::after, .kpi::after, .column__head::after {
     content: ""; position: absolute; inset: auto 0 0; height: 2px; border-radius: var(--pill);
     background: var(--line-strong); box-shadow: var(--rule-shadow); transition: background-color .25s, box-shadow .25s;
@@ -293,7 +300,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .hero .container { display: grid; gap: 1.75rem; align-items: center; }
 .hero__logo { width: clamp(180px, 52vw, 460px); height: auto; justify-self: center; }
 .hero__text { display: grid; gap: 1.2rem; justify-items: start; }
-.hero h1 { font-size: clamp(2.9rem, 10vw, 5rem); line-height: .95; text-wrap: balance; }
+.hero h1 { font-size: clamp(3rem, 11vw, 5.4rem); line-height: .95; text-wrap: balance; }
 .hero h1 em { position: relative; display: inline-block; font-style: normal; }
 .hero h1 em::after, .points-accent::after { content: ""; position: absolute; inset: auto 0 -.06em; height: .07em; border-radius: var(--pill); background: var(--red); }
 .hero__slogan { margin-top: .5rem; font-size: clamp(1.05rem, 3vw, 1.25rem); color: var(--muted); max-width: 46ch; }
@@ -301,19 +308,19 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
 .store-status { position: relative; display: inline-flex; align-items: center; gap: .6rem; width: fit-content; padding: .45rem 1rem; border-radius: var(--pill); background: var(--surface-3); font-weight: 600; font-size: .95rem; }
 /* Punto en vivo: late mientras la tienda está abierta, queda fijo en rojo si está cerrada */
-.store-status::before, .nav-status::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: var(--red); }
-.store-status.is-open::before, .nav-status.is-open::before { background: currentColor; animation: live 2s ease-out infinite; }
-@keyframes live { from { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 70%, to { box-shadow: 0 0 0 .7rem transparent; } }
+.store-status::before, .nav-status::before { content: ""; flex: none; width: .7rem; height: .7rem; border-radius: 50%; background: var(--red); }
+.store-status.is-open::before, .nav-status.is-open::before { background: var(--live); animation: live 2s ease-out infinite; }
+@keyframes live { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 70%, transparent); } 70%, to { box-shadow: 0 0 0 .7rem transparent; } }
 /* Portada: tarjeta con el tiempo que queda y el avance de la jornada */
 .hero .store-status { gap: 1rem; min-width: min(100%, 19rem); padding: .9rem 1.3rem; border-radius: 22px; }
-.hero .store-status::before { width: .8rem; height: .8rem; }
+.hero .store-status::before { width: .95rem; height: .95rem; }
 .hero .store-status.is-open { background: var(--bone); color: var(--navy); }
 .status__text { flex: 1; display: grid; gap: .1rem; font-weight: 500; font-size: .9rem; }
-.status__text b { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1; }
+.status__text b { font-size: 1.7rem; line-height: 1; }
 .status__bar { height: 5px; margin-top: .4rem; border-radius: var(--pill); background: color-mix(in srgb, var(--navy) 15%, var(--bone)); overflow: hidden; }
-.status__bar i { display: block; height: 100%; border-radius: inherit; background: var(--red); }
+.status__bar i { display: block; height: 100%; border-radius: inherit; background: var(--live); }
 .hero__stats { display: flex; flex-wrap: wrap; gap: 1.75rem; font-size: .9rem; color: var(--muted); }
-.hero__stats b { display: block; font-family: var(--font-heading); font-size: 2rem; line-height: 1; color: var(--text); }
+.hero__stats b { display: block; font-size: 2.2rem; line-height: 1; color: var(--text); }
 @media (min-width: 860px) {
     .hero { padding: 2.75rem 0 3rem; }
     .hero .container { grid-template-columns: 1.25fr 1fr; gap: 3rem; }
@@ -483,17 +490,33 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 
 /* FOOTER */
 .site-footer { margin-top: 2rem; padding: 3.5rem 0 6rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--navy); color: var(--text); }
-.site-footer .container { display: grid; gap: 2rem; }
-@media (min-width: 800px) { .site-footer .container { grid-template-columns: 1.3fr 1fr 1fr; } }
-.site-footer h2 { font-size: 1.4rem; margin-bottom: 1rem; padding-bottom: .5rem; }
-.site-footer .brand img { height: 84px; }
-.site-footer ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
-.site-footer a { color: var(--muted); }
-.site-footer a:hover { color: var(--text); }
-.hours { width: 100%; font-size: .9rem; border-collapse: collapse; }
-.hours td { padding: .2rem 0; color: var(--muted); }
-.hours td:last-child { text-align: right; }
-.hours tr.today td { color: var(--text); font-weight: 700; }
+.site-footer .container { display: grid; gap: 1rem; }
+.store-title { margin-bottom: 1rem; }
+.store-title h2 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
+.store-title p { max-width: 48ch; color: var(--muted); }
+/* Mosaico: cada bloque lleva un color de la marca */
+.tile { display: grid; gap: 1.1rem; align-content: start; padding: 1.6rem; border-radius: var(--radius-lg); }
+.tile h2 { font-size: 1.9rem; padding-bottom: .5rem; }
+.tile--bone { --line-strong: var(--red); --rule-shadow: var(--rule-shadow-hot); background: var(--bone); color: var(--navy); }
+.tile--red { --line-strong: var(--white); --rule-shadow: none; background: var(--red); color: var(--white); }
+.tile--blue { --line-strong: var(--red); background: color-mix(in srgb, var(--white) 14%, var(--navy)); color: var(--white); }
+.tile .brand img { height: 84px; }
+.tile__address { font-size: 1.05rem; font-weight: 500; }
+.tile .btn { justify-self: start; }
+.tile__note { font-size: .95rem; }
+@media (min-width: 640px) { .site-footer .container { grid-template-columns: 1fr 1fr; } .store-title, .tile--bone { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .site-footer .container { grid-template-columns: 1.15fr 1fr 1fr; } .tile--bone { grid-column: auto; } }
+.social { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.social a { display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .5rem 1.1rem; border-radius: var(--pill); background: var(--bone); color: var(--navy); font-weight: 600; text-decoration: none; transition: transform .2s var(--ease); }
+.social a:hover { transform: translateX(4px); }
+.social li:first-child a { background: var(--whatsapp); }
+.social svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.hours { width: 100%; font-size: 1.05rem; font-weight: 600; border-collapse: collapse; }
+.hours td { padding: .3rem .8rem; }
+.hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.today td { background: var(--white); color: var(--navy); font-weight: 700; }
+.hours tr.today td:first-child { border-radius: var(--pill) 0 0 var(--pill); }
+.hours tr.today td:last-child { border-radius: 0 var(--pill) var(--pill) 0; }
 
 .wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--whatsapp); color: var(--white); box-shadow: 0 10px 24px color-mix(in srgb, var(--whatsapp) 45%, transparent); transition: transform .25s var(--ease); }
 
@@ -549,13 +572,13 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .about__pillars { list-style: none; padding: 0; display: grid; gap: 1.75rem; }
 @media (min-width: 640px) { .about__pillars { grid-template-columns: repeat(3, 1fr); } }
 .about__pillars li { display: grid; gap: .3rem; align-content: start; padding-bottom: 1.3rem; }
-.about__pillars b { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.1; }
+.about__pillars b { font-size: 1.6rem; line-height: 1.1; }
 .about__pillars span { font-size: .9rem; color: var(--muted); }
 .site-footer { margin-top: 0; }
 
 /* MAPA */
 .store-map { grid-column: 1 / -1; }
-.store-map iframe { display: block; width: 100%; height: clamp(240px, 32vw, 360px); border: 0; border-radius: var(--radius-lg); }
+.store-map iframe { display: block; width: 100%; height: clamp(240px, 32vw, 360px); border: 5px solid var(--bone); border-radius: var(--radius-lg); }
 
 /* ========== IMPRESIÓN (tickets) ========== */
 

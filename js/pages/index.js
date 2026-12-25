@@ -52,10 +52,10 @@ const renderStatic = () => {
   ;["#hero-wa", "#footer-wa", "#wa-float", "#about-wa"].forEach(s => { $(s).href = business.whatsappLink })
   $("#store-map").src = mapEmbedURL()
   $("#footer-ig").href = business.instagramLink
-  $("#footer-ig").textContent = `Instagram ${business.instagram}`
+  $("#footer-ig span").textContent = `Instagram ${business.instagram}`
   $("#footer-tt").href = business.tiktokLink
-  $("#footer-tt").textContent = `TikTok ${business.tiktok}`
-  $("#footer-wa").textContent = `WhatsApp ${business.whatsapp}`
+  $("#footer-tt span").textContent = `TikTok ${business.tiktok}`
+  $("#footer-wa span").textContent = `WhatsApp ${business.whatsapp}`
   $("#footer-address").textContent = business.address
   $("#footer-map").href = business.mapLink
   $("#points-rules").textContent = `Cada compra de $${pointsCard.minOrder} o más suma 1 punto cuando confirmamos tu pago. Con ${pointsCard.goal} puntos tienes ${pointsCard.prizeText}.`
