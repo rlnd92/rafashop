@@ -158,16 +158,12 @@ export const printHTML = (html) => {
 // check(code) → usuario o null. Teclado numérico en pantalla + teclado físico
 // ========================
 
-// Logo para fondo claro y para fondo azul: el CSS muestra el que toca según el tema
-export const logoHTML = (kind) =>
-  `<img class="logo-light" src="assets/img/rafashop-${kind}.svg" alt="Rafa Shop, Tu Moda"><img class="logo-dark" src="assets/img/rafashop-${kind}-blanco.svg" alt="Rafa Shop, Tu Moda">`
-
 export const mountPinLogin = (container, { title, subtitle = "", hint = "", length = 4, check, onSuccess }) => {
   let code = ""
   container.innerHTML = `
     <div class="login">
       <form class="login__box" autocomplete="off">
-        <div>${logoHTML("logo")}</div>
+        <div><img class="logo" src="assets/img/rafashop-logo.svg" alt="Rafa Shop, Tu Moda"></div>
         <div><h1 style="font-size:1.9rem">${esc(title)}</h1>${subtitle ? `<p class="muted">${esc(subtitle)}</p>` : ""}</div>
         <label class="sr-only" for="pin-input">Código</label>
         <input id="pin-input" class="sr-only" inputmode="numeric" maxlength="${length}" autocomplete="one-time-code">

@@ -625,7 +625,7 @@ const renderConfirmation = (body, foot) => {
   const waText = encodeURIComponent(`Hola, Rafa Shop. Acabo de hacer el pedido ${formatOrderNumber(o.number)} por ${money(o.total)} (${methodName(o.paymentMethod)}).`)
   body.innerHTML = `
     <div style="text-align:center;display:grid;gap:.6rem;padding:1rem 0">
-      <img src="assets/img/rafashop-aguila.svg" alt="" width="130" height="107" style="margin-inline:auto">
+      <img class="logo" src="assets/img/rafashop-aguila.svg" alt="" width="130" height="107" style="margin-inline:auto">
       <h3 style="font-size:2rem">${formatOrderNumber(o.number)}</h3>
       <p>Gracias, <b>${esc(o.customer.name)}</b>. Recibimos tu pedido: <b>${esc(typeInfo(o.type).name)}</b>.</p>
       <p class="muted">Te avisaremos por WhatsApp. Puedes seguirlo aquí mismo en tiempo real.</p>

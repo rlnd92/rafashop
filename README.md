@@ -19,16 +19,18 @@ python3 -m http.server 8001
 
 | Color | Hex | Uso |
 |---|---|---|
-| Azul marino | `#0A2E73` | Texto, subrayados, portada y pie |
+| Azul marino | `#0A2E73` | Texto, subrayados y pie |
 | Rojo | `#ED1C24` | Acción principal, ofertas, estado activo |
 | Blanco | `#FFFFFF` | Logo y superficies que flotan: fotos, campos, diálogos |
 | Blanco hueso | `#F5F5F7` | Fondo general y texto sobre azul |
 | Verde | `#25D366` | WhatsApp y estado "Abierto" |
 
 - Los tokens están al inicio de `css/styles.css`. Los demás tonos son mezclas de estos.
+- Modo oscuro: fondo `#0E0F12` y grises neutros; el azul marino queda como acento.
+- El logo se usa siempre en su versión original, sin contornos añadidos ni letras blancas. Va sobre fondos claros; en modo oscuro se apoya en una placa blanca (`.logo`). El fondo de la portada es el token `--hero`.
 - Ninguna esquina es recta: los controles son píldoras (`--pill`) y las superficies usan `--radius-sm/md/lg`.
 - Las secciones y tarjetas cierran con un subrayado de puntas redondas con sombra (bloque "Subrayado con sombra" de `styles.css`).
-- Logo en `assets/img/`: `rafashop-logo`, `rafashop-horizontal` (ambos con versión `-blanco` para fondo azul), `rafashop-aguila` y `favicon`. Son SVG trazados desde `logo.png`; los PNG originales traen el damero de transparencia pintado y no se usan en las páginas.
+- Logo en `assets/img/`: `rafashop-logo`, `rafashop-horizontal`, `rafashop-aguila` y `favicon`. Son SVG trazados desde `logo.png`; los PNG originales traen el damero de transparencia pintado y no se usan en las páginas.
 - Tipografía (`assets/fonts/`, licencia OFL): Squada One en portada y títulos, por su parecido con el logo; Barlow Condensed en precios y cifras; Barlow en el resto.
 - El horario y las promociones se calculan con la hora de Venezuela, aunque la página se abra desde otro país.
 

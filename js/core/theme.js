@@ -13,7 +13,7 @@ export const getTheme = () => read()
 
 export const applyTheme = (theme = read()) => {
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#F5F5F7" : "#0A2E73")
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#F5F5F7" : "#0E0F12")
   document.querySelectorAll("[data-theme-toggle]").forEach(button => {
     button.setAttribute("aria-pressed", String(theme === "light"))
     button.innerHTML = theme === "light" ? "<span>Modo oscuro</span>" : "<span>Modo claro</span>"

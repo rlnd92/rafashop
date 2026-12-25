@@ -55,13 +55,43 @@
     --radius-lg: 28px;
     --pill: 999px;
     --shadow: 0 20px 50px color-mix(in srgb, var(--navy) 24%, transparent);
+    --panel: var(--navy);              /* pie */
+    --hero: color-mix(in srgb, var(--navy) 16%, var(--white));  /* portada: claro para que se lea el logo */
+    --photo: var(--white);             /* fondo de las prendas */
+    --scrim: color-mix(in srgb, var(--navy) 45%, transparent);
     --shadow-soft: 0 2px 14px color-mix(in srgb, var(--navy) 9%, transparent);
     --ease: cubic-bezier(.2, .7, .2, 1);
     color-scheme: light;
 }
 
-/* Fondo azul marino: el tema oscuro y la portada comparten estos valores */
-[data-theme="dark"], .on-navy {
+/* Tema oscuro: negro y grises neutros. El azul marino queda como acento (puntos, etiquetas) */
+[data-theme="dark"] {
+    --bg: #0E0F12;
+    --surface: #1B1C21;
+    --surface-2: #15161A;
+    --surface-3: #282A30;
+    --line: #35373F;
+    --line-strong: #7D808A;
+    --text: var(--bone);
+    --muted: #ABADB6;
+    --accent: var(--bone);
+    --accent-ink: #0E0F12;
+    --ok: var(--bone);
+    --warn: var(--bone);
+    --danger: var(--bone);
+    --panel: #17181D;
+    --hero: #17181D;
+    --photo: #E6E7EC;
+    --scrim: rgb(0 0 0 / .65);
+    --rule-shadow: 0 6px 14px rgb(0 0 0 / .7);
+    --rule-shadow-hot: 0 6px 16px color-mix(in srgb, var(--red) 70%, transparent);
+    --shadow: 0 20px 50px rgb(0 0 0 / .6);
+    --shadow-soft: none;
+    color-scheme: dark;
+}
+
+/* Bloques azul marino. En oscuro, el pie pasa a gris y solo la tarjeta de puntos sigue azul */
+:root:not([data-theme="dark"]) .on-navy, .points-card {
     --bg: var(--navy);
     --surface: color-mix(in srgb, var(--bone) 7%, var(--navy));
     --surface-2: color-mix(in srgb, var(--bone) 8%, var(--navy));
@@ -106,10 +136,9 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: var(--radius-sm); }
 ::selection { background: var(--red); color: var(--white); }
 
-/* El logo tiene versión para fondo blanco y para fondo azul */
-.logo-dark { display: none; }
-[data-theme="dark"] .logo-light { display: none; }
-[data-theme="dark"] .logo-dark { display: block; }
+/* El logo original va siempre sobre claro: sus bordes y letras son azul marino.
+   En modo oscuro se apoya en una placa blanca */
+[data-theme="dark"] .logo { padding: .35rem .6rem; border-radius: 14px; background: var(--white); }
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -170,7 +199,7 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
 .btn--accent:hover { background: color-mix(in srgb, var(--accent) 86%, var(--accent-ink)); box-shadow: var(--rule-shadow); }
 .btn--hot { background: var(--red); color: var(--white); }
 .btn--hot:hover { background: color-mix(in srgb, var(--red) 88%, var(--navy)); box-shadow: var(--rule-shadow-hot); }
-.btn--ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn--ghost { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent); }
 .btn--danger { background: transparent; box-shadow: inset 0 0 0 1.5px var(--red); color: var(--danger); }
 .btn--sm { min-height: 34px; padding: .35rem .9rem; font-size: .85rem; }
 .btn--block { width: 100%; }
@@ -213,7 +242,7 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
 .art {
     position: relative; overflow: hidden; aspect-ratio: 1;
     display: grid; place-items: center;
-    border-radius: 22px; background: var(--white);
+    border-radius: 22px; background: var(--photo);
 }
 .art__garment { width: 74%; height: 74%; transition: transform .35s var(--ease); filter: drop-shadow(0 10px 10px color-mix(in srgb, var(--navy) 18%, transparent)); }
 .art img { width: 100%; height: 100%; object-fit: cover; }
@@ -264,7 +293,7 @@ dialog.modal {
     background: var(--surface); color: var(--text); box-shadow: var(--shadow);
     overflow: auto;
 }
-dialog.modal::backdrop { background: color-mix(in srgb, var(--navy) 45%, transparent); }
+dialog.modal::backdrop { background: var(--scrim); }
 dialog.modal[open] { animation: pop .25s var(--ease); }
 @keyframes pop { from { transform: translateY(16px) scale(.98); opacity: 0; } }
 .modal__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -296,7 +325,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 @keyframes bump { 40% { transform: scale(1.12); } }
 
 /* HERO: azul marino en ambos temas, con el logo completo */
-.hero { position: relative; overflow: hidden; margin: .75rem; padding: 2.25rem 0 2.75rem; border-radius: var(--radius-lg); background: var(--navy); color: var(--text); }
+.hero { position: relative; overflow: hidden; margin: .75rem; padding: 2.25rem 0 2.75rem; border-radius: var(--radius-lg); background: var(--hero); color: var(--text); }
 .hero .container { display: grid; gap: 1.75rem; align-items: center; }
 .hero__logo { width: clamp(180px, 52vw, 460px); height: auto; justify-self: center; }
 .hero__text { display: grid; gap: 1.2rem; justify-items: start; }
@@ -314,7 +343,8 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 /* Portada: tarjeta con el tiempo que queda y el avance de la jornada */
 .hero .store-status { gap: 1rem; min-width: min(100%, 19rem); padding: .9rem 1.3rem; border-radius: 22px; }
 .hero .store-status::before { width: .95rem; height: .95rem; }
-.hero .store-status.is-open { background: var(--bone); color: var(--navy); }
+[data-theme="dark"] .hero__logo { padding: 1.5rem; border-radius: var(--radius-lg); }
+.hero .store-status.is-open { background: var(--white); color: var(--navy); }
 .status__text { flex: 1; display: grid; gap: .1rem; font-weight: 500; font-size: .9rem; }
 .status__text b { font-size: 1.7rem; line-height: 1; }
 .status__bar { height: 5px; margin-top: .4rem; border-radius: var(--pill); background: color-mix(in srgb, var(--navy) 15%, var(--bone)); overflow: hidden; }
@@ -411,7 +441,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
     transform: translateX(100%); transition: transform .35s var(--ease); visibility: hidden;
 }
 .drawer.is-open { transform: none; visibility: visible; }
-.drawer-backdrop { position: fixed; inset: 0; z-index: 190; background: color-mix(in srgb, var(--navy) 40%, transparent); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.drawer-backdrop { position: fixed; inset: 0; z-index: 190; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .3s; }
 .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
 .drawer__head h2 { font-size: 1.4rem; }
@@ -470,7 +500,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .points-card { display: grid; gap: 1.5rem; padding: 2rem 1.4rem; border-radius: var(--radius-lg); background: var(--navy); color: var(--text); }
 .points-card h2 { font-size: clamp(2.2rem, 7vw, 3.3rem); }
 .points-accent { position: relative; display: inline-block; font-style: normal; }
-.points-logo { width: 110px; height: auto; }
+.points-logo { box-sizing: content-box; width: 96px; height: auto; padding: .7rem .9rem; border-radius: 20px; background: var(--white); }
 .points-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; max-width: 420px; }
 .points-grid span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; }
 .points-grid span.on { box-shadow: none; background: var(--bone); color: var(--navy); animation: pop .3s var(--ease) both; }
@@ -489,7 +519,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .star-input button[aria-pressed="true"] { color: var(--red); }
 
 /* FOOTER */
-.site-footer { margin-top: 2rem; padding: 3.5rem 0 6rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--navy); color: var(--text); }
+.site-footer { margin-top: 2rem; padding: 3.5rem 0 6rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--panel); color: var(--text); }
 .site-footer .container { display: grid; gap: 1rem; }
 .store-title { margin-bottom: 1rem; }
 .store-title h2 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
