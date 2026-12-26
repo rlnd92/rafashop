@@ -624,7 +624,7 @@ const renderConfirmation = (body, foot) => {
   $("#cart-title").textContent = "¡Pedido enviado!"
   const waText = encodeURIComponent(`Hola, Rafa Shop. Acabo de hacer el pedido ${formatOrderNumber(o.number)} por ${money(o.total)} (${methodName(o.paymentMethod)}).`)
   body.innerHTML = `
-    <div class="order-sent on-light">
+    <div class="order-sent">
       <img src="assets/img/rafashop-aguila.svg" alt="" width="130" height="107" style="margin-inline:auto">
       <h3 style="font-size:2rem">${formatOrderNumber(o.number)}</h3>
       <p>Gracias, <b>${esc(o.customer.name)}</b>. Recibimos tu pedido: <b>${esc(typeInfo(o.type).name)}</b>.</p>

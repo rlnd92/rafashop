@@ -19,8 +19,7 @@
 
 /* ========== TOKENS ========== */
 
-/* .on-light conserva los colores claros también en modo oscuro: es donde va el logo original */
-:root, .on-light {
+:root {
     /* Marca: los tres colores del logo */
     --navy: #0A2E73;
     --red: #ED1C24;
@@ -59,7 +58,7 @@
     --pill: 999px;
     --shadow: 0 20px 50px color-mix(in srgb, var(--navy) 24%, transparent);
     --panel: var(--navy);              /* pie */
-    --hero: color-mix(in srgb, var(--navy) 16%, var(--white));  /* portada: claro para que se lea el logo */
+    --hero: color-mix(in srgb, var(--navy) 16%, var(--white));  /* portada */
     --photo: var(--white);             /* fondo de las prendas */
     --scrim: color-mix(in srgb, var(--navy) 45%, transparent);
     --shadow-soft: 0 2px 14px color-mix(in srgb, var(--navy) 9%, transparent);
@@ -67,33 +66,35 @@
     color-scheme: light;
 }
 
-/* Tema oscuro: negro y grises neutros. El azul marino queda como acento (puntos, etiquetas) */
+/* Tema oscuro: azul oscuro, el azul marino de la marca llevado hacia el negro. Para aclarar u
+   oscurecer todo el fondo se cambia --bg (y el mismo valor en js/core/theme.js) */
 [data-theme="dark"] {
-    --bg: #0E0F12;
-    --surface: #1B1C21;
-    --surface-2: #15161A;
-    --surface-3: #282A30;
-    --line: #35373F;
-    --line-strong: #7D808A;
+    --bg: #061A42;
+    --surface: #0E2859;
+    --surface-2: #0A2150;
+    --surface-3: #1B3768;
+    --line: #294679;
+    --line-strong: #8095C0;
     --text: var(--bone);
-    --muted: #ABADB6;
+    --muted: #B1BDD8;
     --accent: var(--bone);
-    --accent-ink: #0E0F12;
+    --accent-ink: var(--bg);
     --ok: var(--bone);
     --warn: var(--bone);
     --danger: var(--bone);
-    --panel: #17181D;
-    --photo: #E6E7EC;
-    --scrim: rgb(0 0 0 / .65);
-    --rule-shadow: 0 6px 14px rgb(0 0 0 / .7);
+    --panel: #041331;
+    --hero: #0E2859;
+    --photo: #E6EAF3;
+    --scrim: rgb(2 9 26 / .7);
+    --rule-shadow: 0 6px 14px rgb(2 9 26 / .7);
     --rule-shadow-hot: 0 6px 16px color-mix(in srgb, var(--red) 70%, transparent);
     --neon: 0 0 6px var(--red), 0 0 16px color-mix(in srgb, var(--red) 80%, transparent), 0 2px 28px color-mix(in srgb, var(--red) 60%, transparent);
-    --shadow: 0 20px 50px rgb(0 0 0 / .6);
+    --shadow: 0 20px 50px rgb(2 9 26 / .6);
     --shadow-soft: none;
     color-scheme: dark;
 }
 
-/* Bloques azul marino. En oscuro, el pie pasa a gris y solo la tarjeta de puntos sigue azul */
+/* Bloques azul marino. En oscuro, el pie usa --panel y la tarjeta de puntos sigue en azul marino */
 :root:not([data-theme="dark"]) .on-navy, .points-card {
     --bg: var(--navy);
     --surface: color-mix(in srgb, var(--bone) 7%, var(--navy));
@@ -139,9 +140,11 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: var(--radius-sm); }
 ::selection { background: var(--red); color: var(--white); }
 
-/* El logo original va siempre sobre claro: sus bordes y letras son azul marino.
-   Todo bloque que lo lleve usa .on-light */
-.on-light { background: var(--bg); color: var(--text); }
+/* Logo en modo oscuro: la versión con el azul en blanco (assets/img/*-oscuro.png). El cuadro claro
+   del pie (.tile--bone) sigue claro, así que conserva el logo original */
+[data-theme="dark"] img[src$="rafashop-logo.svg"] { content: url("../assets/img/rafashop-logo-oscuro.png"); }
+[data-theme="dark"] img[src$="rafashop-aguila.svg"] { content: url("../assets/img/rafashop-aguila-oscuro.png"); }
+[data-theme="dark"] :not(.tile) > .brand img[src$="rafashop-horizontal.svg"] { content: url("../assets/img/rafashop-horizontal-oscuro.png"); }
 
 .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -191,7 +194,7 @@ h1, h2, .outfit h3, .about__pillars b, .status__text b, .hero__stats b { font-fa
 
 /* Todos / Damas / Caballeros / Niños: subrayado azul, para distinguirlos de las secciones de abajo (rojo) */
 #gender-row { --gender-rule: var(--navy); }
-[data-theme="dark"] #gender-row { --gender-rule: #3B78F5; } /* azul más claro: el marino no se ve sobre negro */
+[data-theme="dark"] #gender-row { --gender-rule: #5B93FF; } /* azul más claro: el marino no se ve sobre el fondo oscuro */
 #gender-row .chip[aria-pressed="true"]::after {
     background: var(--gender-rule);
     box-shadow: 0 0 5px color-mix(in srgb, var(--gender-rule) 75%, transparent), 0 0 14px color-mix(in srgb, var(--gender-rule) 55%, transparent), 0 3px 22px color-mix(in srgb, var(--gender-rule) 40%, transparent);
@@ -358,11 +361,11 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 .cart-btn.bump { animation: bump .4s var(--ease); }
 @keyframes bump { 40% { transform: scale(1.12); } }
 
-/* Navbar, promociones y portada forman un solo bloque claro, también en modo oscuro */
+/* Promociones y portada */
 .top-band { display: flow-root; }
 .top-band--end { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 
-/* HERO: claro en ambos temas, con el logo completo */
+/* HERO: con el logo completo */
 .hero { position: relative; overflow: hidden; margin: .75rem; padding: 2.25rem 0 2.75rem; border-radius: var(--radius-lg); background: var(--hero); color: var(--text); }
 .hero .container { display: grid; gap: 1.75rem; align-items: center; }
 .hero__logo { width: clamp(180px, 52vw, 460px); height: auto; justify-self: center; }

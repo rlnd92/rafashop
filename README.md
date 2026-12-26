@@ -26,8 +26,8 @@ python3 -m http.server 8001
 | Verde | `#25D366` | WhatsApp y estado "Abierto" |
 
 - Los tokens están al inicio de `css/styles.css`. Los demás tonos son mezclas de estos.
-- Modo oscuro: fondo `#0E0F12` y grises neutros; el azul marino queda como acento.
-- El logo se usa siempre en su versión original, sin contornos añadidos ni letras blancas. Va siempre sobre fondo claro: la barra superior, la portada, los accesos y las cabeceras de los paneles llevan la clase `.on-light`, que conserva los colores claros también en modo oscuro. El fondo de la portada es el token `--hero`.
+- Modo oscuro: fondo azul oscuro `#061A42` (token `--bg` de `[data-theme="dark"]`, repetido en `js/core/theme.js` para la barra del navegador) y superficies en azules un poco más claros.
+- En modo claro va el logo original. En modo oscuro, `styles.css` lo cambia por `rafashop-*-oscuro.png`: es `logo-alt.png` con el azul en blanco, el rojo intacto y fondo transparente. El fondo de la portada es el token `--hero`.
 - Ninguna esquina es recta: los controles son píldoras (`--pill`) y las superficies usan `--radius-sm/md/lg`.
 - Las secciones y tarjetas cierran con un subrayado de puntas redondas con sombra (bloque "Subrayado con sombra" de `styles.css`).
 - Los selectores (menú, pestañas y filtros por sección) usan un subrayado rojo con resplandor neón (bloque "Selectores" de `styles.css`, token `--neon`) e íconos de un solo color de `assets/img/icons.svg`.
