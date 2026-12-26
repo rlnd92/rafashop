@@ -347,10 +347,10 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 [data-theme="dark"] .site-header { background: var(--bg); }
 .brand { display: block; flex: none; text-decoration: none; }
 .brand img { height: 56px; width: auto; }
-/* En pantallas pequeñas el menú baja a una segunda fila deslizable */
+/* Por debajo de 1240px el menú baja a una segunda fila deslizable */
 .site-nav { order: 9; display: flex; gap: .15rem; width: 100%; padding-bottom: .75rem; overflow-x: auto; scrollbar-width: none; }
 .site-nav a { flex: none; padding: .4rem .75rem; text-decoration: none; font-weight: 600; font-size: .95rem; }
-@media (min-width: 1100px) { .site-nav { order: 0; width: auto; padding-bottom: 0; margin-left: auto; overflow: visible; } }
+@media (min-width: 1240px) { .site-nav { order: 0; width: auto; padding-bottom: 0; margin-left: auto; overflow: visible; } }
 .cart-btn {
     display: inline-flex; align-items: center; gap: .5rem;
     min-height: 44px; padding: .5rem 1.1rem; border: 0; border-radius: var(--pill);
@@ -409,7 +409,7 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 /* SECCIONES */
 .section { padding: 4.5rem 0; scroll-margin-top: 116px; }
 #tienda, #inicio { scroll-margin-top: 116px; }
-@media (min-width: 1100px) { .section, #tienda, #inicio { scroll-margin-top: 72px; } }
+@media (min-width: 1240px) { .section, #tienda, #inicio { scroll-margin-top: 72px; } }
 .section__head { margin-bottom: 2rem; padding-bottom: 1rem; }
 .section__head h2 { font-size: clamp(2.2rem, 7vw, 3.3rem); }
 .section__head h2 small { display: block; font-family: var(--font-body); text-transform: none; font-size: 1rem; line-height: 1.4; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: .4rem; }
@@ -597,7 +597,13 @@ dialog.modal[open] { animation: pop .25s var(--ease); }
 /* ESTADO DE LA TIENDA EN EL NAVBAR */
 .nav-status { display: inline-flex; align-items: center; gap: .55rem; min-height: 40px; margin-left: auto; padding: .4rem 1rem; border-radius: var(--pill); background: var(--surface); box-shadow: var(--shadow-soft); font-size: .88rem; color: var(--text); text-decoration: none; white-space: nowrap; }
 .nav-status span { color: var(--muted); }
-@media (min-width: 1100px) { .nav-status { margin-left: 0; } }
+/* Con el menú en la misma fila, el detalle va debajo del estado para que quepa todo */
+@media (min-width: 1240px) {
+    .nav-status { display: grid; grid-template-columns: auto auto; gap: 0 .55rem; margin-left: 0; line-height: 1.25; }
+    .nav-status::before { grid-row: span 2; }
+    .nav-status span { font-size: .78rem; }
+    .nav-status b:has(+ span:empty) { grid-row: span 2; }
+}
 @media (max-width: 480px) {
     .nav-status span { display: none; }
     .site-header .container { gap: 0 .5rem; padding-top: .5rem; }

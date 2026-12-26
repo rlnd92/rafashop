@@ -16,7 +16,7 @@ import { getData, saveData, removeData } from "./storage.js"
 import { sanitizeCart, lineKey } from "./cart.js"
 import { variantKey } from "./format.js"
 import {
-  business, defaultSettings, pointsCard, fulfillmentTypes, sellers, stores,
+  DAY_NAMES, business, defaultSettings, pointsCard, fulfillmentTypes, sellers, stores,
   categories as defaultCategories, sections, genders, GENDER_IDS, UNISEX, outfitSlots
 } from "../data/data.js"
 import { catalogo } from "../data/catalogo.js"
@@ -78,16 +78,28 @@ export const storeTime = (date = new Date()) => {
   }
 }
 
+// Próxima apertura a partir de mañana: salta los días cerrados. "" si no abre ningún día
+const nextOpening = (schedule, day) => {
+  for (let i = 1; i <= 7; i++) {
+    const d = (day + i) % 7
+    const h = schedule?.[d]
+    if (!h || h.closed || !h.open) continue
+    const when = i === 1 ? "mañana" : `el ${DAY_NAMES[d].toLowerCase()}`
+    return ` · abre ${when} a las ${h.open}`
+  }
+  return ""
+}
+
 export const isStoreOpen = (settings = getSettings(), date = new Date()) => {
   const { day, minutes } = storeTime(date)
   const hours = settings.schedule?.[day]
-  if (!hours || hours.closed) return { open: false, hours: null, label: "Hoy cerrado" }
+  if (!hours || hours.closed) return { open: false, hours: null, label: `Cerrado${nextOpening(settings.schedule, day)}` }
   const open = minutes >= toMinutes(hours.open) && minutes < toMinutes(hours.close)
   return {
     open,
     hours,
     label: open ? `Abierto · hasta las ${hours.close}`
-      : minutes < toMinutes(hours.open) ? `Cerrado · abre a las ${hours.open}` : `Cerrado · abre mañana`
+      : minutes < toMinutes(hours.open) ? `Cerrado · abre a las ${hours.open}` : `Cerrado${nextOpening(settings.schedule, day)}`
   }
 }
 
